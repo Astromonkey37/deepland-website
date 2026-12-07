@@ -304,7 +304,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
         <p class="note">Free. No payment needed. No obligation to buy a full report.<br>We will only use your contact details to reply to your request.<br>After you send your pin, we'll review your location and contact you through your chosen method within 48 hours.</p>
         <p class="err" id="f-err" role="alert"></p>
       </form>
-      <div class="done" role="status"><b>Thank you. We have your pin.</b>Your reference: <code id="f-ref"></code><br><span style="color:var(--dim);font-size:14px">Your free check comes within 48 hours on the channel you chose.</span></div>
+      <div class="done" role="status"><b>Request received!</b>Your request is saved in DeepLand's private request list.<br>Your reference: <code id="f-ref"></code><br><span style="color:var(--dim);font-size:14px;display:block;margin-top:8px">We will prepare your free first land-risk check by hand and contact you within 48 hours on the channel you chose.<br>If WhatsApp or your email app opened, please also press Send there.<br>You don't need to send another request. Keep your reference number.</span></div>
     </div>
     <div class="cmp">
       <h3 class="cmph">Start free. Get the full picture.</h3>
@@ -331,9 +331,10 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
   </div>
   <div class="soon"><b>Coming soon: Escape Route.</b> A tool to help you see possible escape routes from your location. <a class="js-msg" data-wa="Escape Route: I want it first" href="mailto:hello@deepland.app?subject=Escape%20Route">Tell me when it is ready.</a></div>
   <details class="priv" id="privacy"><summary>Privacy notice</summary>
-    <p>DeepLand (Filippo Maniero, hello@deepland.app) collects your land pin, your contact and your name if you give it.</p>
-    <p>We use them only to prepare and send your free land check and to answer your questions. We send tips and offers only if you tick that box. We do not sell your data.</p>
-    <p>We keep your data only as long as we need it to serve you. You can ask to see, correct or delete it at any time: write to hello@deepland.app.</p>
+    <p>DeepLand (Filippo Maniero, hello@deepland.app) collects the information you send: your land pin, your contact, your name if you give it, and your optional answers.</p>
+    <p>We use it only to prepare your free land check, contact you about your request and answer your questions. Your request is stored in a private Google Forms and Google Sheets list that only DeepLand can open. We do not sell your personal information or use it for anything else.</p>
+    <p>We send tips and offers only if you tick that separate box. You can stop them at any time.</p>
+    <p>You can ask us to see, correct or delete your information at any time: write to hello@deepland.app.</p>
   </details>
 </section>
 
@@ -362,10 +363,10 @@ if (PH) document.documentElement.classList.add('ph');
 // Philippines: peso price and WhatsApp/Viber. Abroad: email and Instagram only, no Philippine number.
 if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https://wa.me/639695572872?text=' + encodeURIComponent(a.dataset.wa || 'Hello DeepLand'); a.target = '_blank'; a.rel = 'noopener'; }
 
-// free check form. Until the form service (Tally) is connected, the request goes out by WhatsApp (Philippines) or by email (abroad).
+// free check form: every request is saved in our private list (Google Form -> Sheet), then goes out by WhatsApp (Philippines) or by email (abroad).
 {
   const f = document.getElementById('lead'), err = document.getElementById('f-err'), v = id => document.getElementById(id).value.trim();
-  f.addEventListener('submit', e => {
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     if (v('f-web')) { document.getElementById('formbox').classList.add('sent'); return; }
     const pt = window.DL_PT || null, pin = v('f-pin'), contact = v('f-contact'), name = v('f-name'), via = f.querySelector('input[name=via]:checked').value;
@@ -378,6 +379,29 @@ if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https:
     const ans = [['Who', 'f-who'], ['Paid', 'f-paid'], ['When', 'f-when'], ['Use', 'f-use']].map(([k, id]) => v(id) ? '\n' + k + ': ' + v(id) : '').join('');
     const where = (pt ? '\nLand point: ' + pt.lat.toFixed(6) + ', ' + pt.lng.toFixed(6) + '\nMap: https://www.google.com/maps?q=' + pt.lat.toFixed(6) + ',' + pt.lng.toFixed(6) : '') + (pin ? '\nLand (their words): ' + pin : '');
     const msg = 'Free land check request ' + ref + where + '\nContact: ' + contact + '\nSend by: ' + via + (name ? '\nName: ' + name : '') + '\nTips and offers: ' + (document.getElementById('f-mkt').checked ? 'yes' : 'no') + ans;
+    // save every request in our private list (Google Form -> Google Sheet) FIRST; only then thank and open WhatsApp / email
+    const btn = f.querySelector('button[type=submit]');
+    if (btn.disabled) return;
+    btn.disabled = true; btn.dataset.t = btn.dataset.t || btn.innerHTML; btn.textContent = 'Saving your request...';
+    const fd = new URLSearchParams();
+    fd.append('entry.577224910', ref);
+    fd.append('entry.869807454', pt ? pt.lat.toFixed(6) + ', ' + pt.lng.toFixed(6) + ' https://www.google.com/maps?q=' + pt.lat.toFixed(6) + ',' + pt.lng.toFixed(6) : '');
+    fd.append('entry.1166351196', pin);
+    fd.append('entry.1081506490', contact + ' (' + via + ')');
+    fd.append('entry.689243617', name);
+    fd.append('entry.2017938626', ('Tips and offers: ' + (document.getElementById('f-mkt').checked ? 'yes' : 'no') + ans + '\nTime zone: ' + tz).trim());
+    const U = 'https://docs.google.com/forms/d/e/1FAIpQLSdf7xMUQtQ8399Gls0vZTf703oV631mSjpwPhqADi_6eExSqQ/formResponse';
+    let saved = false;
+    try {
+      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 12000);
+      await fetch(U, {method: 'POST', mode: 'no-cors', body: fd, keepalive: true, signal: ctl.signal});
+      clearTimeout(tm); saved = true;
+    } catch (e2) {}
+    if (!saved) {
+      btn.disabled = false; btn.innerHTML = btn.dataset.t;
+      err.textContent = "We couldn't confirm that your request was saved. Please check your internet and press Send again. If it keeps failing, write to us: " + (PH ? 'WhatsApp +63 969 557 2872.' : 'hello@deepland.app.');
+      return;
+    }
     document.getElementById('f-ref').textContent = ref;
     document.getElementById('formbox').classList.add('sent');
     window.location.href = PH ? 'https://wa.me/639695572872?text=' + encodeURIComponent(msg) : 'mailto:hello@deepland.app?subject=' + encodeURIComponent('Free land check ' + ref) + '&body=' + encodeURIComponent(msg);
