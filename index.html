@@ -304,7 +304,7 @@ for (const s of document.querySelectorAll('.fade')) io.observe(s);
 // sample card satellite: live Esri basemap tiles (website key limited to deepland.app, basemaps only)
 {
   const K = 'AAPTak3FHovg3UJJUqCgKMuBsLw..xxrhqEiip8ROQXKsW_jhibqaG9sTcoHBqO7yDyt19iru88eJItEX2tBISyml1bLtk4A1_ZBn3jvJhtPUP3xMZvKohL3AsdnPhP9gM-B7mPaadw7x5NtxDzOrTCAl-o5LuRt_sjUioD4i9HkS3ipx3RS6lSW05NzgfsnJjQQsy5rPo-heqUp-4yD4V1EPVEyjckrInYDNwpplntpFErXFRdW6pabD1FyO_kbR_mkwaFHBB-UDnAINudrM_hlBAT1_YV0ZGTvm'; // public website key: basemaps only, works only on deepland.app
-  for (const t of document.querySelectorAll('.tile')) { t.onload = () => t.classList.add('on'); t.src = 'https://static-map-tiles-api.arcgis.com/arcgis/rest/services/static-basemap-tiles-service/v1/arcgis/imagery/static/tile/' + t.dataset.z + '/' + t.dataset.y + '/' + t.dataset.x + '?token=' + K; }
+  for (const t of document.querySelectorAll('.tile')) { t.onload = () => t.classList.add('on'); t.src = 'https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/' + t.dataset.z + '/' + t.dataset.y + '/' + t.dataset.x + '?token=' + K; }
 }
 // sample card: flip between the lot and the better spot
 {
