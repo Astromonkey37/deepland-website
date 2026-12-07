@@ -162,6 +162,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .box li{padding-left:18px;position:relative}
 .box li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
 .box.lim li::before{background:var(--dim)}
+.cur{font-size:14px;color:var(--dim);margin:6px 0 16px}.ccy{font:inherit;font-size:13px;background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}.ccy.on{color:var(--ink);border-color:#42C9D5}.tier .small{font-size:13px;color:var(--dim)}.tier h3 em.js-price{white-space:nowrap}
 .ph-only{display:none}html.ph .ph-only{display:inline}
 .box.fix{margin-top:16px}.box.fix p{margin:0 0 8px;color:#C9D7E5;font-size:15px}
 .sl{color:inherit;text-decoration:underline;text-decoration-color:rgba(66,201,213,.5);text-underline-offset:3px}
@@ -313,13 +314,18 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
         <li>A first idea of a better building spot</li>
         <li>Sent to your WhatsApp or email within 48 hours</li></ul>
         <a class="tlink" href="#formbox">Get my free check &rarr;</a></div>
-      <div class="tier full"><h3>Complete land report <em>ON REQUEST</em></h3><ul>
-        <li>Every danger in detail, with maps</li>
+      <div class="tier full"><h3>Complete Land Report <em class="js-price">199 USD</em></h3>
+        <p class="cur" role="group" aria-label="Currency">Currency: <button type="button" class="ccy ph-only" data-c="PHP">PHP</button> <button type="button" class="ccy" data-c="EUR">EUR</button> <button type="button" class="ccy" data-c="USD">USD</button></p>
+        <ul>
+        <li>Detailed natural hazard assessment, with maps</li>
         <li>Where you can build, and a better spot nearby</li>
-        <li>Legal red flags and papers to ask for before you pay</li>
-        <li>Government value check against the asking price</li></ul>
-        <p>Price on request. PDF in 48 hours.</p>
-        <a class="tlink js-msg" data-wa="Complete land report: please send me the details" href="mailto:hello@deepland.app?subject=Complete%20land%20report">Ask about the complete report &rarr;</a></div>
+        <li>Legal red flags and documents to request before you pay</li>
+        <li>Government land value compared with the asking price</li></ul>
+        <p>One fixed price for land up to 1 hectare (10,000 m&sup2;): <b class="js-price">199 USD</b>. Larger properties: custom quote.</p>
+        <p>Your PDF report within 48 hours after payment and confirmation of your land location.</p>
+        <p>Full refund if we cannot identify your land from the information you give, or if we miss the 48-hour deadline.</p>
+        <p class="small">Any taxes are shown before payment. Prices in your chosen currency; your bank may add exchange fees.</p>
+        <a class="tlink js-msg" data-wa="Complete land report: I want to request it" href="mailto:hello@deepland.app?subject=Complete%20land%20report%20request">Request my complete land report &rarr;</a></div>
       <p class="note">The free check does not commit you to buy anything.</p>
     </div>
   </div>
@@ -514,6 +520,14 @@ const getJSON = async url => (await fetch(url)).json();
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es, o){ if (es[0].isIntersecting) { init(); setTimeout(function(){ map.invalidateSize(); }, 200); o.disconnect(); } }, {rootMargin: '300px'}).observe(box);
   else init();
 })();
+</script>
+<script>
+(function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+var P={PHP:'5,900 PHP',EUR:'179 EUR',USD:'199 USD'};
+function set(c){var el=document.querySelectorAll('.js-price');for(var i=0;i<el.length;i++){el[i].textContent=P[c];}
+var b=document.querySelectorAll('.ccy');for(var j=0;j<b.length;j++){b[j].classList.toggle('on',b[j].getAttribute('data-c')===c);}}
+var b=document.querySelectorAll('.ccy');for(var k=0;k<b.length;k++){b[k].addEventListener('click',function(){set(this.getAttribute('data-c'));});}
+set(tz==='Asia/Manila'?'PHP':(/^Europe\//.test(tz)?'EUR':'USD'));})();
 </script>
 </body>
 </html>
