@@ -7,16 +7,16 @@
 <meta name="description" content="Send one map pin and get a free first check of that land. The complete report tells you every danger and where you can build. Anywhere on Earth.">
 <meta property="og:title" content="DeepLand - Buying land? Check it first.">
 <meta property="og:description" content="Send us one map pin. Get a free first check of the land's natural risks and a better place to build. Your first check in 48 hours.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23050B18' stroke='%2337D6E9' stroke-width='6'/%3E%3Ccircle cx='38' cy='40' r='9' fill='%23FFB547'/%3E%3Ccircle cx='62' cy='60' r='6' fill='%23F16B45'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23081321' stroke='%2342C9D5' stroke-width='6'/%3E%3Ccircle cx='38' cy='40' r='9' fill='%23E8B76B'/%3E%3Ccircle cx='62' cy='60' r='6' fill='%23EF7770'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a serious land-intelligence instrument; calm, exact, plain words.
    IDEA: the Earth remembers every fire; the report tells you what it means for your land.
    PICTURE: the glowing globe, then the report preview as the product itself.
-   COLOUR and TYPE: midnight #050B18, surface #0C1930, borders #18314A, cyan #37D6E9 for actions only; amber, coral, green only for hazard levels. Geist.
+   COLOUR and TYPE: navy #081321, surface #112238, borders #294057, cyan #42C9D5 (v11, 8 Dec 2026: calmer palette) for actions only; amber, coral, green only for hazard levels. Geist.
    LAYOUT: globe hero, timeline, report preview, sources and limits, price, final call. */
-:root{color-scheme:dark;--bg:#050B18;--surf:#0C1930;--line:#18314A;--ink:#EAF1F8;--dim:#8FA6BD;--cyan:#37D6E9;--amber:#FFB547;--coral:#F16B45;--green:#55D6A0}
+:root{color-scheme:dark;--bg:#081321;--surf:#112238;--line:#294057;--ink:#F3F6FA;--dim:#A8B8C9;--cyan:#42C9D5;--amber:#E8B76B;--coral:#EF7770;--green:#65C99B}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--cyan)}
@@ -26,8 +26,8 @@ h2{font-size:clamp(28px,5vw,40px);line-height:1.12;font-weight:700;margin:0 0 14
 .band{padding:clamp(56px,9vw,112px) 22px;max-width:1120px;margin:0 auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:12px;font:600 16px Geist,sans-serif;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;border:1px solid var(--line);color:var(--ink);background:var(--surf)}
 .btn:active{transform:scale(.98)}
-.btn.main{background:var(--cyan);color:#04121c;border-color:var(--cyan);box-shadow:0 0 28px rgba(55,214,233,.28)}
-.btn.main:hover{background:#5fe2f1}
+.btn.main{background:var(--cyan);color:#04121c;border-color:var(--cyan);box-shadow:0 0 18px rgba(66,201,213,.14)}
+.btn.main:hover{background:#5BD3DD}
 .btn:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .fade{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}.fade.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
@@ -37,18 +37,18 @@ h2{font-size:clamp(28px,5vw,40px);line-height:1.12;font-weight:700;margin:0 0 14
 <body>
 
 <style>
-.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse at 55% 55%,#0B2242 0%,#050B18 68%)}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse at 55% 55%,#102A43 0%,#081321 68%)}
 #globe{position:absolute;inset:0}
-.htop{position:absolute;left:0;right:0;top:0;padding:30px 22px 40px;text-align:center;z-index:2;pointer-events:none;background:linear-gradient(rgba(5,11,24,.88) 55%,transparent)}
+.htop{position:absolute;left:0;right:0;top:0;padding:30px 22px 40px;text-align:center;z-index:2;pointer-events:none;background:linear-gradient(rgba(8,19,33,.88) 55%,transparent)}
 .brand{font-weight:700;letter-spacing:.24em;color:var(--cyan);font-size:13px;margin:0 0 16px}
-h1{margin:0;font-weight:800;line-height:1.02;font-size:clamp(44px,8.5vw,88px);letter-spacing:-.02em;text-shadow:0 2px 30px #050B18}
-h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-top:8px;letter-spacing:-.01em;text-shadow:0 0 2px #050B18,0 0 6px #050B18,0 0 14px #050B18,0 0 24px #050B18}
-.hbot{position:absolute;left:0;right:0;bottom:0;padding:0 22px 58px;text-align:center;z-index:2;background:linear-gradient(transparent,rgba(5,11,24,.85) 45%)}
+h1{margin:0;font-weight:800;line-height:1.02;font-size:clamp(44px,8.5vw,88px);letter-spacing:-.02em;text-shadow:0 2px 30px #081321}
+h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-top:8px;letter-spacing:-.01em;text-shadow:0 0 2px #081321,0 0 6px #081321,0 0 14px #081321,0 0 24px #081321}
+.hbot{position:absolute;left:0;right:0;bottom:0;padding:0 22px 58px;text-align:center;z-index:2;background:linear-gradient(transparent,rgba(8,19,33,.85) 45%)}
 .hbot p.what{margin:0 auto 16px;max-width:30em;font-size:16px;color:#C9D7E5;padding-top:40px}
 .trustline{margin:16px 0 0;font-size:14px;color:#C9D7E5;letter-spacing:.01em;line-height:1.45}
 .trustline i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);margin-right:6px;vertical-align:0}
 .zoom{position:absolute;right:14px;top:46%;display:flex;flex-direction:column;gap:8px;z-index:3}
-.zoom button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(12,25,48,.55);color:var(--dim);font:500 18px Geist,sans-serif;cursor:pointer;opacity:.75}
+.zoom button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(17,34,56,.55);color:var(--dim);font:500 18px Geist,sans-serif;cursor:pointer;opacity:.75}
 </style>
 <section class="hero">
   <div id="globe" aria-label="The Earth, with every place that burned since 2002 lit up"></div>
@@ -85,8 +85,8 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 </section>
 
 <style>
-.prev{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--surf);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(55,214,233,.06),0 30px 80px rgba(0,0,0,.55),0 0 60px rgba(55,214,233,.08)}
-#minimap{position:relative;min-height:340px;overflow:hidden;background:#0A1426}
+.prev{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--surf);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(66,201,213,.06),0 30px 80px rgba(0,0,0,.55),0 0 40px rgba(66,201,213,.04)}
+#minimap{position:relative;min-height:340px;overflow:hidden;background:#0B1A2C}
 .sat{position:absolute;left:50%;top:50%;width:max(100%,488px);aspect-ratio:610/420;transform:translate(-50%,-50%)}
 .tiles{position:absolute;inset:0;overflow:hidden}
 .tile{position:absolute;width:41.967%;height:60.952%;display:block;max-width:none;opacity:0;transition:opacity .4s}.tile.on{opacity:1}
@@ -94,13 +94,13 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .mp{position:absolute;top:50%;display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;font:inherit;transform:translate(-9px,-50%)}
 .mp.lot{transform:translate(-50%,-50%)}
 .pin{display:block;width:18px;height:18px;border-radius:50%;border:3px solid #fff;flex:none}
-.pin.r{background:var(--coral);box-shadow:0 0 0 6px rgba(241,107,69,.35)}
-.pin.g{background:var(--green);box-shadow:0 0 0 7px rgba(85,214,160,.35);animation:pulse 2.4s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(85,214,160,.1)}}
-.mp em{font:600 13px Geist,sans-serif;font-style:normal;background:rgba(5,11,24,.82);color:var(--green);border:1px solid rgba(85,214,160,.55);padding:6px 12px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(6px)}
+.pin.r{background:var(--coral);box-shadow:0 0 0 6px rgba(239,119,112,.35)}
+.pin.g{background:var(--green);box-shadow:0 0 0 7px rgba(101,201,155,.35);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(101,201,155,.1)}}
+.mp em{font:600 13px Geist,sans-serif;font-style:normal;background:rgba(8,19,33,.82);color:var(--green);border:1px solid rgba(101,201,155,.55);padding:6px 12px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(6px)}
 .prev.good .mp.lot{opacity:.45}
-.badge{position:absolute;top:14px;left:14px;font:600 10.5px Geist,sans-serif;letter-spacing:.14em;color:var(--cyan);background:rgba(5,11,24,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 11px;border-radius:999px;border:1px solid rgba(55,214,233,.35)}
-.coord{position:absolute;left:14px;bottom:12px;font:500 12px Geist,sans-serif;color:#C9D7E5;font-variant-numeric:tabular-nums;background:rgba(5,11,24,.6);padding:4px 9px;border-radius:6px}
+.badge{position:absolute;top:14px;left:14px;font:600 10.5px Geist,sans-serif;letter-spacing:.14em;color:var(--cyan);background:rgba(8,19,33,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 11px;border-radius:999px;border:1px solid rgba(66,201,213,.35)}
+.coord{position:absolute;left:14px;bottom:12px;font:500 12px Geist,sans-serif;color:#C9D7E5;font-variant-numeric:tabular-nums;background:rgba(8,19,33,.6);padding:4px 9px;border-radius:6px}
 .attr{position:absolute;right:10px;bottom:12px;font-size:9.5px;color:#C9D7E5;opacity:.8}
 .rbody{padding:24px 24px 22px;display:flex;flex-direction:column}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;color:var(--dim);margin-bottom:10px}
@@ -113,8 +113,8 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .ind .sev i{background:var(--coral);box-shadow:0 0 8px var(--coral)}.ind .haz i{background:var(--amber)}.ind .ok i{background:var(--green)}
 .ind b{font-weight:500;flex:1}
 .ind span{font-variant-numeric:tabular-nums;color:var(--dim);text-align:right}
-.ind .sev span{color:#FFB09A}.ind .ok span{color:#9FE8C8}
-.flip{align-self:flex-start;font:600 14px Geist,sans-serif;color:var(--green);background:transparent;border:1px solid rgba(85,214,160,.5);border-radius:10px;padding:9px 14px;cursor:pointer;margin-bottom:16px}
+.ind .sev span{color:#F4A8A2}.ind .ok span{color:#A6DEC3}
+.flip{align-self:flex-start;font:600 14px Geist,sans-serif;color:var(--green);background:transparent;border:1px solid rgba(101,201,155,.5);border-radius:10px;padding:9px 14px;cursor:pointer;margin-bottom:16px}
 .prev .btn.main{width:100%;margin-top:auto}
 .small{font-size:12px;color:var(--dim);margin:12px 0 0;line-height:1.5}
 @media(max-width:820px){.prev{grid-template-columns:1fr}#minimap{min-height:300px}}
@@ -122,10 +122,10 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 <section class="band fade" id="sample">
   <p class="lab">The product</p>
   <h2>A real answer, not a brochure.</h2>
-  <p class="sub">This is the top of a real DeepLand report, on a demo lot by Taal Lake in the Philippines. Every report ends with a clear answer in plain words.</p>
+  <p class="sub">This is the top of a real DeepLand report, on a demo lot<span class="ph-only"> by Taal Lake in the Philippines</span>. Every report ends with a clear answer in plain words.</p>
   <figure class="prev bad" id="card" style="margin:0" aria-label="Sample DeepLand report">
     <div id="minimap">
-      <div class="sat"><div class="tiles" role="img" aria-label="Satellite view of the demo lot by Taal Lake, and the better spot 90 metres east"><img class="tile" alt="" style="left:-37.541%;top:-35.714%" data-z="17" data-x="109587" data-y="60432"><img class="tile" alt="" style="left:-37.541%;top:25.238%" data-z="17" data-x="109587" data-y="60433"><img class="tile" alt="" style="left:-37.541%;top:86.190%" data-z="17" data-x="109587" data-y="60434"><img class="tile" alt="" style="left:4.426%;top:-35.714%" data-z="17" data-x="109588" data-y="60432"><img class="tile" alt="" style="left:4.426%;top:25.238%" data-z="17" data-x="109588" data-y="60433"><img class="tile" alt="" style="left:4.426%;top:86.190%" data-z="17" data-x="109588" data-y="60434"><img class="tile" alt="" style="left:46.393%;top:-35.714%" data-z="17" data-x="109589" data-y="60432"><img class="tile" alt="" style="left:46.393%;top:25.238%" data-z="17" data-x="109589" data-y="60433"><img class="tile" alt="" style="left:46.393%;top:86.190%" data-z="17" data-x="109589" data-y="60434"><img class="tile" alt="" style="left:88.361%;top:-35.714%" data-z="17" data-x="109590" data-y="60432"><img class="tile" alt="" style="left:88.361%;top:25.238%" data-z="17" data-x="109590" data-y="60433"><img class="tile" alt="" style="left:88.361%;top:86.190%" data-z="17" data-x="109590" data-y="60434"></div>
+      <div class="sat"><div class="tiles" role="img" aria-label="Satellite view of the demo lot, and the better spot 90 metres east"><img class="tile" alt="" style="left:-37.541%;top:-35.714%" data-z="17" data-x="109587" data-y="60432"><img class="tile" alt="" style="left:-37.541%;top:25.238%" data-z="17" data-x="109587" data-y="60433"><img class="tile" alt="" style="left:-37.541%;top:86.190%" data-z="17" data-x="109587" data-y="60434"><img class="tile" alt="" style="left:4.426%;top:-35.714%" data-z="17" data-x="109588" data-y="60432"><img class="tile" alt="" style="left:4.426%;top:25.238%" data-z="17" data-x="109588" data-y="60433"><img class="tile" alt="" style="left:4.426%;top:86.190%" data-z="17" data-x="109588" data-y="60434"><img class="tile" alt="" style="left:46.393%;top:-35.714%" data-z="17" data-x="109589" data-y="60432"><img class="tile" alt="" style="left:46.393%;top:25.238%" data-z="17" data-x="109589" data-y="60433"><img class="tile" alt="" style="left:46.393%;top:86.190%" data-z="17" data-x="109589" data-y="60434"><img class="tile" alt="" style="left:88.361%;top:-35.714%" data-z="17" data-x="109590" data-y="60432"><img class="tile" alt="" style="left:88.361%;top:25.238%" data-z="17" data-x="109590" data-y="60433"><img class="tile" alt="" style="left:88.361%;top:86.190%" data-z="17" data-x="109590" data-y="60434"></div>
         <svg class="mline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="43.7" y1="50" x2="56.4" y2="50"/></svg>
         <span class="mp lot" style="left:43.7%"><i class="pin r"></i><em>Steeper area</em></span>
         <button type="button" class="mp best" id="flip-map" style="left:56.4%"><i class="pin g"></i><em>Better building spot</em></button>
@@ -150,7 +150,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
       <a class="btn main" href="#free">Check my land free &rarr;</a>
     </div>
   </figure>
-  <p class="pins">The green pin marks a better spot based on the risks we checked. It is about 90 metres from the red pin. Every piece of land is different. Your results may be different.</p>
+  <p class="pins">The green pin marks an area that looks more suitable to build, based on the available hazard and terrain data. It is about 90 metres from the red pin. It is not a guarantee: every piece of land is different, and your results may be different.</p>
   <p class="small">Sample report, November 2026. Desk screening from satellite and public data: not a title survey, a soil study or legal advice.</p>
 </section>
 
@@ -162,6 +162,9 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .box li{padding-left:18px;position:relative}
 .box li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
 .box.lim li::before{background:var(--dim)}
+.ph-only{display:none}html.ph .ph-only{display:inline}
+.box.fix{margin-top:16px}.box.fix p{margin:0 0 8px;color:#C9D7E5;font-size:15px}
+.sl{color:inherit;text-decoration:underline;text-decoration-color:rgba(66,201,213,.5);text-underline-offset:3px}
 @media(max-width:700px){.src{grid-template-columns:1fr}}
 </style>
 <section class="band fade" id="trust">
@@ -172,10 +175,11 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
     <div class="box">
       <h3>Sources we read</h3>
       <ul>
-        <li>NASA and ESA Copernicus satellites: terrain height, water and fire records since 2002</li>
-        <li>National hazard maps, such as PHIVOLCS and UP Project NOAH in the Philippines</li>
-        <li>High-resolution satellite photos (Esri)</li>
+        <li><a class="sl" href="https://www.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA</a> and <a class="sl" href="https://www.copernicus.eu/en" target="_blank" rel="noopener">ESA Copernicus</a> satellites: terrain height, water and fire records since 2002</li>
+        <li>Official national hazard and geology maps, where each country makes them public<span class="ph-only">, such as <a class="sl" href="https://www.phivolcs.dost.gov.ph/" target="_blank" rel="noopener">PHIVOLCS</a> and <a class="sl" href="https://noah.up.edu.ph/" target="_blank" rel="noopener">UP Project NOAH</a></span></li>
+        <li>High-resolution satellite photos (<a class="sl" href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>)</li>
         <li>Official land, zoning and value records where public</li>
+        <li>Every report lists each source and the date of its data</li>
       </ul>
     </div>
     <div class="box lim">
@@ -188,34 +192,39 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
       </ul>
     </div>
   </div>
+  <div class="box fix">
+    <h3>If a result looks wrong</h3>
+    <p>Every complete report is checked by a person before it is sent. If something looks wrong, or you know the land better than the map does, write to <a class="sl" href="mailto:hello@deepland.app">hello@deepland.app</a>. We check it again and correct the report if we were wrong.</p>
+    <p>We will tell you plainly when a piece of land is not a good place to build, even if that means you do not buy it.</p>
+  </div>
 </section>
 
 <style>
-.form{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:linear-gradient(180deg,#0E1F3A,#0C1930);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px)}
+.form{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;background:linear-gradient(180deg,#142843,#0C1930);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,40px)}
 .fld{display:block;margin:0 0 16px}
 .fld>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .fld small{display:block;font-size:12.5px;color:var(--dim);margin-top:5px}
-.fld input[type=text]{width:100%;font:16px Geist,sans-serif;color:var(--ink);background:#081327;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.fld input[type=text]{width:100%;font:16px Geist,sans-serif;color:var(--ink);background:#0B1A2C;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
 .fld input:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
 .seg{display:flex;gap:8px}.seg label{flex:1;position:relative}.seg input{position:absolute;opacity:0}
-.seg span{display:block;text-align:center;padding:11px 0;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;background:#081327}
-.seg input:checked+span{border-color:var(--cyan);color:var(--cyan);background:rgba(55,214,233,.08)}
+.seg span{display:block;text-align:center;padding:11px 0;border:1px solid var(--line);border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;background:#0B1A2C}
+.seg input:checked+span{border-color:var(--cyan);color:var(--cyan);background:rgba(66,201,213,.08)}
 .seg input:focus-visible+span{outline:2px solid var(--cyan)}
 .tick{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#C9D7E5;margin:0 0 10px;cursor:pointer}
 .tick input{width:18px;height:18px;margin-top:2px;accent-color:var(--cyan);flex:none}
 .form .btn.main{width:100%;margin-top:8px}
 .err{color:var(--coral);font-size:13.5px;min-height:1.2em;margin:8px 0 0}
-.srch{display:flex;gap:6px}.srch input{flex:1;min-width:0;font:16px Geist,sans-serif;color:var(--ink);background:#081327;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
-.ib{flex:none;width:48px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:#0C1930;color:var(--ink);font-size:18px;cursor:pointer}.ib.go{background:var(--cyan);color:#050B18;border-color:var(--cyan)}.ib.on{outline:2px solid var(--coral)}
+.srch{display:flex;gap:6px}.srch input{flex:1;min-width:0;font:16px Geist,sans-serif;color:var(--ink);background:#0B1A2C;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.ib{flex:none;width:48px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:#0C1930;color:var(--ink);font-size:18px;cursor:pointer}.ib.go{background:var(--cyan);color:#081321;border-color:var(--cyan)}.ib.on{outline:2px solid var(--coral)}
 .lmsg{font-size:13px;color:#C9D7E5;min-height:1.1em;margin:6px 0}
-#lmap{height:300px;border-radius:12px;border:1px solid var(--line);background:#081327;overflow:hidden}
+#lmap{height:300px;border-radius:12px;border:1px solid var(--line);background:#0B1A2C;overflow:hidden}
 .lhint{font-size:13px;color:#C9D7E5;margin:6px 0 10px}
 .lbtn{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0C1930;color:var(--ink);font:600 14px Geist,sans-serif;cursor:pointer}
 .lyes{width:100%;margin-top:14px}.lyes:disabled{opacity:.45;cursor:default}
 .lok{font-size:14px;color:var(--green);margin:10px 0 0}.lok b{color:var(--ink);font-weight:600}
 .lnk{background:none;border:0;padding:0;color:var(--cyan);font:600 14px Geist,sans-serif;cursor:pointer;text-decoration:underline}
 .lhelp{display:block;margin:14px 0 8px}
-#loc-help textarea,.opt select{width:100%;font:16px Geist,sans-serif;color:var(--ink);background:#081327;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+#loc-help textarea,.opt select{width:100%;font:16px Geist,sans-serif;color:var(--ink);background:#0B1A2C;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .opt select{min-height:48px}
 .opt{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.opt summary{cursor:pointer;font-weight:600;font-size:14px;min-height:28px}.opt summary em{font-style:normal;color:var(--dim);font-weight:400}.opt .osub{font-size:13px;color:var(--dim);margin:6px 0 12px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -223,10 +232,10 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .done{display:none;text-align:center;padding:24px 0}.done b{display:block;font-size:22px;margin-bottom:8px}.done code{color:var(--cyan);font:600 16px Geist,sans-serif}
 .form.sent form{display:none}.form.sent .done{display:block}
 .cmp{display:grid;gap:14px;align-content:start}
-.tier{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(5,11,24,.35)}
+.tier{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(8,19,33,.35)}
 .tier h3{margin:0 0 8px;font-size:16px;font-weight:600}
-.tier h3 em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--green);border:1px solid rgba(85,214,160,.5);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
-.tier.full h3 em{color:var(--cyan);border-color:rgba(55,214,233,.5)}
+.tier h3 em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--green);border:1px solid rgba(101,201,155,.5);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.tier.full h3 em{color:var(--cyan);border-color:rgba(66,201,213,.5)}
 .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;color:#C9D7E5}
 .tier li{display:flex;gap:8px}.tier li::before{content:"\2713";color:var(--green);font-weight:700}
 .tier.full li::before{color:var(--cyan)}
@@ -240,10 +249,10 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .ofw{margin:6px 0 0;font-size:16px;font-weight:600;color:var(--cyan)}
 .hbot .when{display:block;margin-top:6px;color:var(--cyan);font-weight:600}
 .mp.lot{flex-direction:row-reverse;transform:translate(calc(-100% + 9px),-50%)}
-.mp.lot em{color:#F16B45;border-color:rgba(241,107,69,.6)}
+.mp.lot em{color:#EF7770;border-color:rgba(239,119,112,.6)}
 @media(max-width:600px){.mp{flex-direction:column;gap:6px;transform:translate(-50%,-9px)}.mp.lot{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 9px))}}
-#stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px;border-radius:14px;background:rgba(12,25,48,.96);border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.5);transform:translateY(130%);transition:transform .3s ease}
-#stick span{font-size:14px;color:#EAF1F8;font-weight:600}
+#stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px;border-radius:14px;background:rgba(17,34,56,.96);border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.5);transform:translateY(130%);transition:transform .3s ease}
+#stick span{font-size:14px;color:#F3F6FA;font-weight:600}
 #stick a{white-space:nowrap;padding:10px 16px;font-size:14px}
 #stick.show{transform:none}
 #lead .btn{white-space:nowrap;padding-left:14px;padding-right:14px;font-size:clamp(14px,4vw,16px)}
@@ -333,7 +342,7 @@ footer{border-top:1px solid var(--line);padding:26px 22px 34px;text-align:center
   <a class="btn main" href="#free">Check my land free &rarr;</a>
 </section>
 <div id="stick" aria-hidden="true"><span>Know your land's risks</span><a class="btn main" href="#free" tabindex="-1">Check free &rarr;</a></div>
-<footer>DeepLand &middot; hello@deepland.app &middot; Instagram @deepland.app &middot; <a href="#privacy" style="color:inherit">Privacy notice</a><br>The globe shows fires seen from satellites, 2002 to 2025. A place with no light is not proof that it is safe.</footer>
+<footer>DeepLand &middot; hello@deepland.app &middot; Instagram @deepland.app &middot; <a href="#privacy" style="color:inherit">Privacy notice</a><br>The globe shows fires seen from satellites, 2002 to 2025. A place with no light is not proof that it is safe.<br>Fire data: Global Fire Atlas, N. Andela and M. W. Jones, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>, simplified by DeepLand. Country outlines: Natural Earth. Satellite photos: Powered by Esri. Place search: &copy; OpenStreetMap contributors.</footer>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -343,6 +352,7 @@ footer{border-top:1px solid var(--line);padding:26px 22px 34px;text-align:center
 {
 let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
 const PH = tz === 'Asia/Manila';
+if (PH) document.documentElement.classList.add('ph');
 // Philippines: peso price and WhatsApp/Viber. Abroad: email and Instagram only, no Philippine number.
 if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https://wa.me/639695572872?text=' + encodeURIComponent(a.dataset.wa || 'Hello DeepLand'); a.target = '_blank'; a.rel = 'noopener'; }
 
@@ -394,12 +404,12 @@ const ALT = [0,.03,.018,.011,.006,.003];
 const el = document.getElementById('globe');
 const world = Globe()(el)
   .backgroundColor('rgba(0,0,0,0)')
-  .showAtmosphere(true).atmosphereColor('#37D6E9').atmosphereAltitude(0.2)
+  .showAtmosphere(true).atmosphereColor('#42C9D5').atmosphereAltitude(0.13)
   .showGraticules(true)
   .pointLat(d => d[0]).pointLng(d => d[1])
   .pointColor(d => COL[d[2]]).pointAltitude(d => ALT[d[2]]).pointRadius(0.22).pointsMerge(true)
   .polygonCapColor(() => 'rgba(0,0,0,0)').polygonSideColor(() => 'rgba(0,0,0,0)')
-  .polygonStrokeColor(() => 'rgba(55,214,233,.5)').polygonAltitude(0.003);
+  .polygonStrokeColor(() => 'rgba(66,201,213,.5)').polygonAltitude(0.003);
 const mat = world.globeMaterial();
 mat.color.set('#071631'); if (mat.emissive) mat.emissive.set('#03102a'); mat.transparent = true; mat.opacity = 0.94;
 const ctl = world.controls();
@@ -423,7 +433,7 @@ const getJSON = async url => (await fetch(url)).json();
     const goHome = () => {
       ctl.autoRotate = false;
       world.pointOfView({lat: here[0], lng: here[1], altitude: PHONE ? 3.0 : 1.9}, 7000);
-      world.ringsData([{lat: here[0], lng: here[1]}]).ringColor(() => t => `rgba(120,240,255,${1 - t})`).ringMaxRadius(6).ringPropagationSpeed(2).ringRepeatPeriod(1400);
+      world.ringsData([{lat: here[0], lng: here[1]}]).ringColor(() => t => `rgba(140,215,225,${1 - t})`).ringMaxRadius(6).ringPropagationSpeed(2).ringRepeatPeriod(1400);
       document.getElementById('legend').innerHTML = '<i></i>You are about here &middot; each light: a place that burned since 2002';
       setTimeout(() => { ctl.autoRotateSpeed = 0.12; ctl.autoRotate = true; }, 7300);
     };
@@ -475,7 +485,7 @@ const getJSON = async url => (await fetch(url)).json();
     say('Searching...');
     var u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=en&q=' + encodeURIComponent(t) + (PH ? '&viewbox=116.8,21.2,126.7,4.5&bounded=0' : '');
     fetch(u).then(function(r){ return r.json(); }).then(function(a){
-      if (!a || !a.length) { say('Not found. Try the town and the country, for example: Alitagtag, Philippines.'); return; }
+      if (!a || !a.length) { say('Not found. Try the town and the country, for example: ' + (PH ? 'Alitagtag, Philippines.' : 'Siena, Italy.')); return; }
       var b = a[0].boundingbox; map.fitBounds([[+b[0], +b[2]], [+b[1], +b[3]]], {maxZoom: 16});
       say('Found: ' + a[0].display_name.split(',').slice(0, 3).join(',') + '. Now zoom in and tap your land.');
     }).catch(function(){ say('Search is not working right now. Move the map with your fingers, or tap "I need help finding my land".'); });
