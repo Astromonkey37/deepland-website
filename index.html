@@ -205,6 +205,21 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .tick input{width:18px;height:18px;margin-top:2px;accent-color:var(--cyan);flex:none}
 .form .btn.main{width:100%;margin-top:8px}
 .err{color:var(--coral);font-size:13.5px;min-height:1.2em;margin:8px 0 0}
+.srch{display:flex;gap:6px}.srch input{flex:1;min-width:0;font:16px Geist,sans-serif;color:var(--ink);background:#081327;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+.ib{flex:none;width:48px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:#0C1930;color:var(--ink);font-size:18px;cursor:pointer}.ib.go{background:var(--cyan);color:#050B18;border-color:var(--cyan)}.ib.on{outline:2px solid var(--coral)}
+.lmsg{font-size:13px;color:#C9D7E5;min-height:1.1em;margin:6px 0}
+#lmap{height:300px;border-radius:12px;border:1px solid var(--line);background:#081327;overflow:hidden}
+.lhint{font-size:13px;color:#C9D7E5;margin:6px 0 10px}
+.lbtn{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0C1930;color:var(--ink);font:600 14px Geist,sans-serif;cursor:pointer}
+.lyes{width:100%;margin-top:14px}.lyes:disabled{opacity:.45;cursor:default}
+.lok{font-size:14px;color:var(--green);margin:10px 0 0}.lok b{color:var(--ink);font-weight:600}
+.lnk{background:none;border:0;padding:0;color:var(--cyan);font:600 14px Geist,sans-serif;cursor:pointer;text-decoration:underline}
+.lhelp{display:block;margin:14px 0 8px}
+#loc-help textarea,.opt select{width:100%;font:16px Geist,sans-serif;color:var(--ink);background:#081327;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.opt select{min-height:48px}
+.opt{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.opt summary{cursor:pointer;font-weight:600;font-size:14px;min-height:28px}.opt summary em{font-style:normal;color:var(--dim);font-weight:400}.opt .osub{font-size:13px;color:var(--dim);margin:6px 0 12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.leaflet-container{font:12px Geist,sans-serif}.leaflet-control-attribution{font-size:10px!important}
 .done{display:none;text-align:center;padding:24px 0}.done b{display:block;font-size:22px;margin-bottom:8px}.done code{color:var(--cyan);font:600 16px Geist,sans-serif}
 .form.sent form{display:none}.form.sent .done{display:block}
 .cmp{display:grid;gap:14px;align-content:start}
@@ -244,11 +259,35 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
   <div class="form" id="formbox">
     <div>
       <form id="lead" novalidate>
-        <label class="fld"><span>Land location</span><input type="text" id="f-pin" autocomplete="off" placeholder="Paste a Google Maps link or share a map pin"><small>In Google Maps: press and hold on your land, then Share and Copy link.</small></label>
+        <div class="fld" id="locbox"><span>Where is your land?</span>
+          <small style="margin:0 0 10px">Find the land you want us to check, not where you are now.</small>
+          <div id="loc-map-way">
+            <div class="srch"><input type="text" id="f-q" autocomplete="off" placeholder="Town or address" enterkeyhint="search"><button type="button" id="f-mic" class="ib" aria-label="Speak" hidden>&#127908;</button><button type="button" id="f-go" class="ib go" aria-label="Search">&#128269;</button></div>
+            <p class="lmsg" id="f-qmsg" aria-live="polite"></p>
+            <div id="lmap" aria-label="Satellite map. Tap your land to put the pin there."></div>
+            <p class="lhint">Zoom in, then tap your land or move the pin onto it.</p>
+            <button type="button" id="f-here" class="lbtn">Use my current location</button><small style="margin-top:4px">Only if you are standing on the land now.</small>
+            <button type="button" id="f-yes" class="btn main lyes" disabled>YES, THIS IS MY LAND</button>
+            <p class="lok" id="f-okpt" hidden>&#10003; Land point saved: <b id="f-pt"></b> <button type="button" id="f-chg" class="lnk">Change</button></p>
+          </div>
+          <button type="button" id="f-help" class="lnk lhelp">I need help finding my land &rarr;</button>
+          <div id="loc-help" hidden>
+            <textarea id="f-pin" rows="3" placeholder="Country, town, area and a nearby landmark (or a map link)"></textarea>
+            <small>Our team will help you find the exact land by WhatsApp or email. You can also send us a photo of the land title or a sketch.</small>
+          </div>
+        </div>
         <label class="fld"><span>Your WhatsApp number or email</span><input type="text" id="f-contact" autocomplete="email" placeholder="+63 9xx xxx xxxx or you@email.com"><small>Where should we send your results?</small></label>
         <div class="fld"><span>Send my free check by</span>
           <div class="seg" role="radiogroup" aria-label="Send my free check by"><label><input type="radio" name="via" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="via" value="Email"><span>Email</span></label></div></div>
         <label class="fld"><span>Name <em style="font-style:normal;color:var(--dim);font-weight:400">(optional)</em></span><input type="text" id="f-name" autocomplete="name"></label>
+        <details class="opt"><summary>4 quick questions <em>(optional)</em></summary>
+          <p class="osub">These questions are optional and help us make your free check more relevant.</p>
+          <label class="fld"><span>What best describes you?</span><select id="f-who"><option value="">Choose</option><option>I'm buying the land</option><option>I already own the land</option><option>I'm helping a family member</option><option>I'm a real estate agent or broker</option></select></label>
+          <label class="fld"><span>Have you paid for the land?</span><select id="f-paid"><option value="">Choose</option><option>Not yet</option><option>Paid a reservation fee or deposit</option><option>Fully paid</option><option>Still negotiating</option></select></label>
+          <label class="fld"><span>When do you plan to decide or buy?</span><select id="f-when"><option value="">Choose</option><option>Within 7 days</option><option>Within 30 days</option><option>Within 3 months</option><option>Just researching, no fixed date</option></select></label>
+          <label class="fld"><span>What is the land for?</span><select id="f-use"><option value="">Choose</option><option>Family home</option><option>Farming</option><option>Investment or resale</option><option>Commercial</option><option>Other or not decided</option></select></label>
+        </details>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="f-web" tabindex="-1" autocomplete="off"></label></div>
         <label class="tick"><input type="checkbox" id="f-ok"><span>I agree to receive my free land check through the channel I chose. See the <a href="#privacy">privacy notice</a>.</span></label>
         <label class="tick"><input type="checkbox" id="f-mkt"><span>I would also like land tips and offers from DeepLand. I can stop them at any time.</span></label>
         <button type="submit" class="btn main">Send my land for a free check &rarr;</button>
@@ -296,6 +335,8 @@ footer{border-top:1px solid var(--line);padding:26px 22px 34px;text-align:center
 <div id="stick" aria-hidden="true"><span>Know your land's risks</span><a class="btn main" href="#free" tabindex="-1">Check free &rarr;</a></div>
 <footer>DeepLand &middot; hello@deepland.app &middot; Instagram @deepland.app &middot; <a href="#privacy" style="color:inherit">Privacy notice</a><br>The globe shows fires seen from satellites, 2002 to 2025. A place with no light is not proof that it is safe.</footer>
 
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.0/dist/globe.gl.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script>
@@ -310,14 +351,17 @@ if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https:
   const f = document.getElementById('lead'), err = document.getElementById('f-err'), v = id => document.getElementById(id).value.trim();
   f.addEventListener('submit', e => {
     e.preventDefault();
-    const pin = v('f-pin'), contact = v('f-contact'), name = v('f-name'), via = f.querySelector('input[name=via]:checked').value;
-    if (!pin) { err.textContent = 'Please paste your land pin.'; return; }
+    if (v('f-web')) { document.getElementById('formbox').classList.add('sent'); return; }
+    const pt = window.DL_PT || null, pin = v('f-pin'), contact = v('f-contact'), name = v('f-name'), via = f.querySelector('input[name=via]:checked').value;
+    if (!pt && !pin) { err.textContent = 'Please show us your land: put the pin on the map and press YES, THIS IS MY LAND, or tap "I need help finding my land".'; return; }
     if (!contact) { err.textContent = 'Please give a mobile number or an email.'; return; }
     if (!document.getElementById('f-ok').checked) { err.textContent = 'Please tick the box to receive your free check.'; return; }
     err.textContent = '';
     const d = new Date(), p2 = n => String(n).padStart(2, '0');
     const ref = 'DL-' + String(d.getFullYear()).slice(2) + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    const msg = 'Free land check request ' + ref + '\nPin: ' + pin + '\nContact: ' + contact + '\nSend by: ' + via + (name ? '\nName: ' + name : '') + '\nTips and offers: ' + (document.getElementById('f-mkt').checked ? 'yes' : 'no');
+    const ans = [['Who', 'f-who'], ['Paid', 'f-paid'], ['When', 'f-when'], ['Use', 'f-use']].map(([k, id]) => v(id) ? '\n' + k + ': ' + v(id) : '').join('');
+    const where = (pt ? '\nLand point: ' + pt.lat.toFixed(6) + ', ' + pt.lng.toFixed(6) + '\nMap: https://www.google.com/maps?q=' + pt.lat.toFixed(6) + ',' + pt.lng.toFixed(6) : '') + (pin ? '\nLand (their words): ' + pin : '');
+    const msg = 'Free land check request ' + ref + where + '\nContact: ' + contact + '\nSend by: ' + via + (name ? '\nName: ' + name : '') + '\nTips and offers: ' + (document.getElementById('f-mkt').checked ? 'yes' : 'no') + ans;
     document.getElementById('f-ref').textContent = ref;
     document.getElementById('formbox').classList.add('sent');
     window.location.href = PH ? 'https://wa.me/639695572872?text=' + encodeURIComponent(msg) : 'mailto:hello@deepland.app?subject=' + encodeURIComponent('Free land check ' + ref) + '&body=' + encodeURIComponent(msg);
@@ -331,6 +375,7 @@ for (const s of document.querySelectorAll('.fade')) io.observe(s);
 // sample card satellite: live Esri basemap tiles (website key limited to deepland.app, basemaps only)
 {
   const K = 'AAPTak3FHovg3UJJUqCgKMuBsLw..xxrhqEiip8ROQXKsW_jhibqaG9sTcoHBqO7yDyt19iru88eJItEX2tBISyml1bLtk4A1_ZBn3jvJhtPUP3xMZvKohL3AsdnPhP9gM-B7mPaadw7x5NtxDzOrTCAl-o5LuRt_sjUioD4i9HkS3ipx3RS6lSW05NzgfsnJjQQsy5rPo-heqUp-4yD4V1EPVEyjckrInYDNwpplntpFErXFRdW6pabD1FyO_kbR_mkwaFHBB-UDnAINudrM_hlBAT1_YV0ZGTvm'; // public website key: basemaps only, works only on deepland.app
+  window.DL_KEY = K;
   for (const t of document.querySelectorAll('.tile')) { t.onload = () => t.classList.add('on'); t.src = 'https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/' + t.dataset.z + '/' + t.dataset.y + '/' + t.dataset.x + '?token=' + K; }
 }
 // sample card: flip between the lot and the better spot
@@ -391,6 +436,74 @@ const getJSON = async url => (await fetch(url)).json();
 </script>
 <script>
 (function(){var s=document.getElementById('stick'),h=document.querySelector('.hero'),f=document.getElementById('free');if(!s||!h||!f||!('IntersectionObserver' in window))return;var pastHero=false,formOn=false;function u(){s.classList.toggle('show',pastHero&&!formOn)}new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting;u()}).observe(h);new IntersectionObserver(function(e){formOn=e[0].isIntersecting;u()},{threshold:.05}).observe(f);})();
+</script>
+<script>
+// land finder: Esri satellite map + place search (OpenStreetMap Nominatim) + voice + my location + confirm
+(function(){
+  var box = document.getElementById('lmap'); if (!box || !window.L) return;
+  var K = window.DL_KEY || '', map = null, mk = null, tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var PH = tz === 'Asia/Manila';
+  var q = document.getElementById('f-q'), msg = document.getElementById('f-qmsg'), yes = document.getElementById('f-yes');
+  if (PH) { q.placeholder = 'Town or barangay'; } else { var fc = document.getElementById('f-contact'); if (fc) fc.placeholder = 'WhatsApp with country code, or email'; }
+  function say(t){ msg.textContent = t; }
+  function init(){
+    if (map) return;
+    map = L.map(box, {zoomControl: true, attributionControl: true});
+    L.tileLayer('https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=' + K, {maxZoom: 19, attribution: 'Powered by Esri &middot; Esri, Maxar, Earthstar Geographics'}).addTo(map);
+    L.tileLayer('https://ibasemaps-api.arcgis.com/arcgis/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}?token=' + K, {maxZoom: 19}).addTo(map);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+    map.attributionControl.addAttribution('Search &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
+    if (PH) map.fitBounds([[4.5, 116.8], [21.2, 126.7]]); else map.setView([20, 10], 2);
+    map.on('click', function(e){ put(e.latlng); });
+  }
+  function put(ll){
+    if (!mk) { mk = L.marker(ll, {draggable: true}).addTo(map); mk.on('dragend', function(){ unconfirm(); }); } else mk.setLatLng(ll);
+    unconfirm(); yes.disabled = false;
+  }
+  function unconfirm(){ window.DL_PT = null; document.getElementById('f-okpt').hidden = true; yes.hidden = false; yes.disabled = !mk; }
+  yes.addEventListener('click', function(){
+    if (!mk) return;
+    if (map.getZoom() < 15) { say('Please zoom in closer to your land first, then press the button.'); return; }
+    var ll = mk.getLatLng(); window.DL_PT = {lat: ll.lat, lng: ll.lng};
+    document.getElementById('f-pt').textContent = ll.lat.toFixed(5) + ', ' + ll.lng.toFixed(5);
+    document.getElementById('f-okpt').hidden = false; yes.hidden = true; say('');
+  });
+  document.getElementById('f-chg').addEventListener('click', function(){ unconfirm(); });
+  function search(){
+    init(); var t = q.value.trim(); if (!t) { say('Type a town, a village or an address.'); return; }
+    say('Searching...');
+    var u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=en&q=' + encodeURIComponent(t) + (PH ? '&viewbox=116.8,21.2,126.7,4.5&bounded=0' : '');
+    fetch(u).then(function(r){ return r.json(); }).then(function(a){
+      if (!a || !a.length) { say('Not found. Try the town and the country, for example: Alitagtag, Philippines.'); return; }
+      var b = a[0].boundingbox; map.fitBounds([[+b[0], +b[2]], [+b[1], +b[3]]], {maxZoom: 16});
+      say('Found: ' + a[0].display_name.split(',').slice(0, 3).join(',') + '. Now zoom in and tap your land.');
+    }).catch(function(){ say('Search is not working right now. Move the map with your fingers, or tap "I need help finding my land".'); });
+  }
+  document.getElementById('f-go').addEventListener('click', search);
+  q.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); search(); } });
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, mic = document.getElementById('f-mic');
+  if (SR) {
+    mic.hidden = false;
+    mic.addEventListener('click', function(){
+      var r = new SR(); r.lang = PH ? 'en-PH' : (navigator.language || 'en-US'); r.interimResults = false; r.maxAlternatives = 1;
+      mic.classList.add('on'); say('Listening... say the town or the address.');
+      r.onresult = function(e){ q.value = e.results[0][0].transcript; search(); };
+      r.onerror = function(){ say('I could not hear you. Please type it instead.'); };
+      r.onend = function(){ mic.classList.remove('on'); };
+      try { r.start(); } catch (e) { mic.classList.remove('on'); }
+    });
+  }
+  document.getElementById('f-here').addEventListener('click', function(){
+    init(); if (!navigator.geolocation) { say('This phone cannot share its location. Please search instead.'); return; }
+    say('Finding where you are...');
+    navigator.geolocation.getCurrentPosition(function(p){ var ll = L.latLng(p.coords.latitude, p.coords.longitude); map.setView(ll, 18); put(ll); say('The pin is where you are now. Move it if needed, then press YES.'); },
+      function(){ say('Location not allowed or not found. Please search instead.'); }, {enableHighAccuracy: true, timeout: 15000});
+  });
+  document.getElementById('f-help').addEventListener('click', function(){ var h = document.getElementById('loc-help'); h.hidden = !h.hidden; if (!h.hidden) document.getElementById('f-pin').focus(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es, o){ if (es[0].isIntersecting) { init(); setTimeout(function(){ map.invalidateSize(); }, 200); o.disconnect(); } }, {rootMargin: '300px'}).observe(box);
+  else init();
+})();
 </script>
 </body>
 </html>
