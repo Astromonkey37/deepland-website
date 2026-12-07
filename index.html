@@ -6,7 +6,7 @@
 <title>DeepLand - Check land before you buy</title>
 <meta name="description" content="Send one map pin and get a free first check of that land. The complete report tells you every danger and where you can build. Anywhere on Earth.">
 <meta property="og:title" content="DeepLand - Buying land? Check it first.">
-<meta property="og:description" content="Send one map pin. In 48 hours, know the risks on that land and where it's safer to build.">
+<meta property="og:description" content="Send us one map pin. Get a free first check of the land's natural risks and a better place to build. Your first check in 48 hours.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23050B18' stroke='%2337D6E9' stroke-width='6'/%3E%3Ccircle cx='38' cy='40' r='9' fill='%23FFB547'/%3E%3Ccircle cx='62' cy='60' r='6' fill='%23F16B45'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
   </div>
   <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div>
   <div class="hbot">
-    <p class="what">Send one map pin. In 48 hours, know the risks on that land and where it's safer to build.</p>
+    <p class="what">Send us one map pin. Get a free first check of the land's natural risks and a better place to build.<span class="when">Your first check in 48 hours.</span></p>
     <a class="btn main" href="#free">Check my land free &rarr;</a>
     <p class="trustline" id="legend"><i></i>Each light: a place that burned since 2002 &middot; satellite records &middot; any place on Earth</p>
   </div>
@@ -77,10 +77,11 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
   <p class="lab">How it works</p>
   <h2>One pin. Three steps. No site visit.</h2>
   <ol class="steps">
-    <li><span class="n">01</span><b>Locate</b><span>Drop a pin on Google Maps, on the land you want, and send it.</span></li>
-    <li><span class="n">02</span><b>Investigate</b><span>We read the land from space: terrain, water, fire history and official hazard maps.</span></li>
-    <li><span class="n">03</span><b>Understand</b><span>You get a clear report in plain words, before you pay anyone.</span></li>
+    <li><span class="n">01</span><b>Send your pin</b><span>Find your land on the map. Send us its location.</span></li>
+    <li><span class="n">02</span><b>We check the land</b><span>We study the land's slope and natural risks using available map and hazard data.</span></li>
+    <li><span class="n">03</span><b>Get your first check</b><span>See the main risks and where a better building spot may be.</span></li>
   </ol>
+  <p class="ofw">Buying land from abroad? You can do everything online.</p>
 </section>
 
 <style>
@@ -126,10 +127,10 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
     <div id="minimap">
       <div class="sat"><div class="tiles" role="img" aria-label="Satellite view of the demo lot by Taal Lake, and the better spot 90 metres east"><img class="tile" alt="" style="left:-37.541%;top:-35.714%" data-z="17" data-x="109587" data-y="60432"><img class="tile" alt="" style="left:-37.541%;top:25.238%" data-z="17" data-x="109587" data-y="60433"><img class="tile" alt="" style="left:-37.541%;top:86.190%" data-z="17" data-x="109587" data-y="60434"><img class="tile" alt="" style="left:4.426%;top:-35.714%" data-z="17" data-x="109588" data-y="60432"><img class="tile" alt="" style="left:4.426%;top:25.238%" data-z="17" data-x="109588" data-y="60433"><img class="tile" alt="" style="left:4.426%;top:86.190%" data-z="17" data-x="109588" data-y="60434"><img class="tile" alt="" style="left:46.393%;top:-35.714%" data-z="17" data-x="109589" data-y="60432"><img class="tile" alt="" style="left:46.393%;top:25.238%" data-z="17" data-x="109589" data-y="60433"><img class="tile" alt="" style="left:46.393%;top:86.190%" data-z="17" data-x="109589" data-y="60434"><img class="tile" alt="" style="left:88.361%;top:-35.714%" data-z="17" data-x="109590" data-y="60432"><img class="tile" alt="" style="left:88.361%;top:25.238%" data-z="17" data-x="109590" data-y="60433"><img class="tile" alt="" style="left:88.361%;top:86.190%" data-z="17" data-x="109590" data-y="60434"></div>
         <svg class="mline" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="43.7" y1="50" x2="56.4" y2="50"/></svg>
-        <span class="mp lot" style="left:43.7%"><i class="pin r"></i></span>
-        <button type="button" class="mp best" id="flip-map" style="left:56.4%"><i class="pin g"></i><em>Better spot 90 m</em></button>
+        <span class="mp lot" style="left:43.7%"><i class="pin r"></i><em>Steeper area</em></span>
+        <button type="button" class="mp best" id="flip-map" style="left:56.4%"><i class="pin g"></i><em>Better building spot</em></button>
       </div>
-      <span class="badge">DEEPLAND REPORT &middot; SAMPLE</span>
+      <span class="badge">EXAMPLE LAND CHECK</span>
       <span class="coord">13.877 N &middot; 120.995 E</span>
       <small class="attr">Powered by Esri &middot; Esri, Maxar, Earthstar Geographics</small>
     </div>
@@ -149,6 +150,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
       <a class="btn main" href="#free">Check my land free &rarr;</a>
     </div>
   </figure>
+  <p class="pins">The green pin marks a better spot based on the risks we checked. It is about 90 metres from the red pin. Every piece of land is different. Your results may be different.</p>
   <p class="small">Sample report, November 2026. Desk screening from satellite and public data: not a title survey, a soil study or legal advice.</p>
 </section>
 
@@ -165,6 +167,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 <section class="band fade" id="trust">
   <p class="lab">What we read</p>
   <h2>Public science, read for one piece of land.</h2>
+  <p class="sub">We use available scientific data and hazard maps. We do not visit the land.</p>
   <div class="src">
     <div class="box">
       <h3>Sources we read</h3>
@@ -181,6 +184,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
         <li>It does not replace a title survey, a soil test or a lawyer</li>
         <li>Elevation data is about 30 m per point: small features can be missed</li>
         <li>Coverage of official maps differs by country; each report says where data is missing</li>
+        <li>This check cannot predict every natural hazard or guarantee that land is safe</li>
       </ul>
     </div>
   </div>
@@ -212,45 +216,66 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .tier li{display:flex;gap:8px}.tier li::before{content:"\2713";color:var(--green);font-weight:700}
 .tier.full li::before{color:var(--cyan)}
 .tier p{margin:10px 0 0;font-size:13px;color:var(--dim)}
-.soon{margin-top:22px;padding:16px 18px;border:1px dashed var(--line);border-radius:14px;color:#C9D7E5;font-size:15px}
+.soon{margin-top:22px;padding:12px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--dim);font-size:13px}
+.soon a{color:var(--dim)}
+.note{font-size:13px;color:#C9D7E5;margin:12px 0 0;line-height:1.5}
+.cmph{margin:0;font-size:18px;font-weight:700}
+.tlink{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--cyan);text-decoration:none}
+.pins{font-size:14px;color:#C9D7E5;margin:14px 0 0;line-height:1.5}
+.ofw{margin:6px 0 0;font-size:16px;font-weight:600;color:var(--cyan)}
+.hbot .when{display:block;margin-top:6px;color:var(--cyan);font-weight:600}
+.mp.lot{flex-direction:row-reverse;transform:translate(calc(-100% + 9px),-50%)}
+.mp.lot em{color:#F16B45;border-color:rgba(241,107,69,.6)}
+@media(max-width:600px){.mp{flex-direction:column;gap:6px;transform:translate(-50%,-9px)}.mp.lot{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 9px))}}
+#stick{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 16px;border-radius:14px;background:rgba(12,25,48,.96);border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.5);transform:translateY(130%);transition:transform .3s ease}
+#stick span{font-size:14px;color:#EAF1F8;font-weight:600}
+#stick a{white-space:nowrap;padding:10px 16px;font-size:14px}
+#stick.show{transform:none}
+#lead .btn{white-space:nowrap;padding-left:14px;padding-right:14px;font-size:clamp(14px,4vw,16px)}
+@media(max-width:700px){#stick{display:flex}}
 .soon b{color:var(--cyan);font-weight:600}
 .priv{margin-top:16px;font-size:13px;color:var(--dim)}.priv summary{cursor:pointer;color:#C9D7E5;min-height:32px}.priv p{margin:8px 0}
 @media(max-width:820px){.form{grid-template-columns:1fr}}
 </style>
 <section class="band fade" id="free">
   <p class="lab">Free land check</p>
-  <h2>Where is your land?</h2>
-  <p class="sub">Send one pin and get a free first check of that land. If you want every detail, ask for the complete report.</p>
+  <h2>Get your free land check</h2>
+  <p class="sub">Send us your land location. We'll check the available risk information and contact you with the results within 48 hours.</p>
   <div class="form" id="formbox">
     <div>
       <form id="lead" novalidate>
-        <label class="fld"><span>Your land pin</span><input type="text" id="f-pin" autocomplete="off" placeholder="Paste a Google Maps link or coordinates"><small>In Google Maps: press and hold on your land, then Share and Copy link.</small></label>
-        <label class="fld"><span>Mobile number or email</span><input type="text" id="f-contact" autocomplete="email" placeholder="+63 9xx xxx xxxx or you@email.com"></label>
+        <label class="fld"><span>Land location</span><input type="text" id="f-pin" autocomplete="off" placeholder="Paste a Google Maps link or share a map pin"><small>In Google Maps: press and hold on your land, then Share and Copy link.</small></label>
+        <label class="fld"><span>Your WhatsApp number or email</span><input type="text" id="f-contact" autocomplete="email" placeholder="+63 9xx xxx xxxx or you@email.com"><small>Where should we send your results?</small></label>
         <div class="fld"><span>Send my free check by</span>
           <div class="seg" role="radiogroup" aria-label="Send my free check by"><label><input type="radio" name="via" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="via" value="Email"><span>Email</span></label></div></div>
         <label class="fld"><span>Name <em style="font-style:normal;color:var(--dim);font-weight:400">(optional)</em></span><input type="text" id="f-name" autocomplete="name"></label>
         <label class="tick"><input type="checkbox" id="f-ok"><span>I agree to receive my free land check through the channel I chose. See the <a href="#privacy">privacy notice</a>.</span></label>
         <label class="tick"><input type="checkbox" id="f-mkt"><span>I would also like land tips and offers from DeepLand. I can stop them at any time.</span></label>
-        <button type="submit" class="btn main">Get my free land check &rarr;</button>
+        <button type="submit" class="btn main">Send my land for a free check &rarr;</button>
+        <p class="note">Free. No payment needed. No obligation to buy a full report.<br>We will only use your contact details to reply to your request.<br>After you send your pin, we'll review your location and contact you through your chosen method within 48 hours.</p>
         <p class="err" id="f-err" role="alert"></p>
       </form>
-      <div class="done" role="status"><b>Thank you. We have your pin.</b>Your reference: <code id="f-ref"></code><br><span style="color:var(--dim);font-size:14px">Your free check comes on the channel you chose.</span></div>
+      <div class="done" role="status"><b>Thank you. We have your pin.</b>Your reference: <code id="f-ref"></code><br><span style="color:var(--dim);font-size:14px">Your free check comes within 48 hours on the channel you chose.</span></div>
     </div>
     <div class="cmp">
-      <div class="tier"><h3>Free land check <em>FREE</em></h3><ul>
-        <li>Map of your pin and one overall level</li>
-        <li>The main dangers: flood, landslide, earthquake, coast</li>
-        <li>Two good points and the biggest worry</li>
-        <li>What still needs checking</li></ul></div>
+      <h3 class="cmph">Start free. Get the full picture.</h3>
+      <div class="tier"><h3>Free first check <em>FREE</em></h3><ul>
+        <li>A first look at your land</li>
+        <li>The main natural risks: flood, landslide, earthquake, coast</li>
+        <li>A first idea of a better building spot</li>
+        <li>Sent to your WhatsApp or email within 48 hours</li></ul>
+        <a class="tlink" href="#formbox">Get my free check &rarr;</a></div>
       <div class="tier full"><h3>Complete land report <em>ON REQUEST</em></h3><ul>
         <li>Every danger in detail, with maps</li>
         <li>Where you can build, and a better spot nearby</li>
         <li>Legal red flags and papers to ask for before you pay</li>
         <li>Government value check against the asking price</li></ul>
-        <p>Price on request. PDF in 48 hours.</p></div>
+        <p>Price on request. PDF in 48 hours.</p>
+        <a class="tlink js-msg" data-wa="Complete land report: please send me the details" href="mailto:hello@deepland.app?subject=Complete%20land%20report">Ask about the complete report &rarr;</a></div>
+      <p class="note">The free check does not commit you to buy anything.</p>
     </div>
   </div>
-  <div class="soon"><b>Coming soon: Escape Route.</b> Your safe way out when danger comes. <a class="js-msg" href="mailto:hello@deepland.app?subject=Escape%20Route">Want it first? Leave us a message.</a></div>
+  <div class="soon"><b>Coming soon: Escape Route.</b> A tool to help you see possible escape routes from your location. <a class="js-msg" data-wa="Escape Route: I want it first" href="mailto:hello@deepland.app?subject=Escape%20Route">Tell me when it is ready.</a></div>
   <details class="priv" id="privacy"><summary>Privacy notice</summary>
     <p>DeepLand (Filippo Maniero, hello@deepland.app) collects your land pin, your contact and your name if you give it.</p>
     <p>We use them only to prepare and send your free land check and to answer your questions. We send tips and offers only if you tick that box. We do not sell your data.</p>
@@ -265,9 +290,11 @@ footer{border-top:1px solid var(--line);padding:26px 22px 34px;text-align:center
 </style>
 <section class="band fade final">
   <h2>Land is too important to buy blind.</h2>
+  <p class="sub" style="margin:0 auto 24px">Before you buy, check the natural risks on your land.</p>
   <a class="btn main" href="#free">Check my land free &rarr;</a>
 </section>
-<footer>DeepLand &middot; hello@deepland.app &middot; Instagram @deepland.app<br>The globe shows fires seen from satellites, 2002 to 2025. A place with no light is not proof that it is safe.</footer>
+<div id="stick" aria-hidden="true"><span>Know your land's risks</span><a class="btn main" href="#free" tabindex="-1">Check free &rarr;</a></div>
+<footer>DeepLand &middot; hello@deepland.app &middot; Instagram @deepland.app &middot; <a href="#privacy" style="color:inherit">Privacy notice</a><br>The globe shows fires seen from satellites, 2002 to 2025. A place with no light is not proof that it is safe.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.0/dist/globe.gl.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -276,7 +303,7 @@ footer{border-top:1px solid var(--line);padding:26px 22px 34px;text-align:center
 let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
 const PH = tz === 'Asia/Manila';
 // Philippines: peso price and WhatsApp/Viber. Abroad: email and Instagram only, no Philippine number.
-if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https://wa.me/639695572872?text=Escape%20Route%3A%20I%20want%20it%20first'; a.target = '_blank'; a.rel = 'noopener'; }
+if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https://wa.me/639695572872?text=' + encodeURIComponent(a.dataset.wa || 'Hello DeepLand'); a.target = '_blank'; a.rel = 'noopener'; }
 
 // free check form. Until the form service (Tally) is connected, the request goes out by WhatsApp (Philippines) or by email (abroad).
 {
@@ -361,6 +388,9 @@ const getJSON = async url => (await fetch(url)).json();
   } catch (err) { /* the page still works without the globe */ }
 })();
 }
+</script>
+<script>
+(function(){var s=document.getElementById('stick'),h=document.querySelector('.hero'),f=document.getElementById('free');if(!s||!h||!f||!('IntersectionObserver' in window))return;var pastHero=false,formOn=false;function u(){s.classList.toggle('show',pastHero&&!formOn)}new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting;u()}).observe(h);new IntersectionObserver(function(e){formOn=e[0].isIntersecting;u()},{threshold:.05}).observe(f);})();
 </script>
 </body>
 </html>
