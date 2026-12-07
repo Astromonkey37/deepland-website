@@ -451,7 +451,7 @@ const getJSON = async url => (await fetch(url)).json();
     if (map) return;
     map = L.map(box, {zoomControl: true, attributionControl: true});
     L.tileLayer('https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=' + K, {maxZoom: 19, attribution: 'Powered by Esri &middot; Esri, Maxar, Earthstar Geographics'}).addTo(map);
-    L.tileLayer('https://ibasemaps-api.arcgis.com/arcgis/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}?token=' + K, {maxZoom: 19}).addTo(map);
+    L.tileLayer('https://static-map-tiles-api.arcgis.com/arcgis/rest/services/static-basemap-tiles-service/v1/arcgis/imagery/labels/static/tile/{z}/{y}/{x}?token=' + K, {maxZoom: 19}).addTo(map);
     map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
     map.attributionControl.addAttribution('Search &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
     if (PH) map.fitBounds([[4.5, 116.8], [21.2, 126.7]]); else map.setView([20, 10], 2);
