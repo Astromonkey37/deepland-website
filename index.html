@@ -6,7 +6,7 @@
 <title>DeepLand - Check land before you buy</title>
 <meta name="description" content="Send one map pin and get a free first check of that land. The complete report tells you every danger and where you can build. Anywhere on Earth.">
 <meta property="og:title" content="DeepLand - Buying land? Check it first.">
-<meta property="og:description" content="Send one map pin. In 48 hours you know every danger of that land, and where you can build.">
+<meta property="og:description" content="Send one map pin. In 48 hours, know the risks on that land and where it's safer to build.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23050B18' stroke='%2337D6E9' stroke-width='6'/%3E%3Ccircle cx='38' cy='40' r='9' fill='%23FFB547'/%3E%3Ccircle cx='62' cy='60' r='6' fill='%23F16B45'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,9 +43,9 @@ h2{font-size:clamp(28px,5vw,40px);line-height:1.12;font-weight:700;margin:0 0 14
 .brand{font-weight:700;letter-spacing:.24em;color:var(--cyan);font-size:13px;margin:0 0 16px}
 h1{margin:0;font-weight:800;line-height:1.02;font-size:clamp(44px,8.5vw,88px);letter-spacing:-.02em;text-shadow:0 2px 30px #050B18}
 h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-top:8px;letter-spacing:-.01em;text-shadow:0 0 2px #050B18,0 0 6px #050B18,0 0 14px #050B18,0 0 24px #050B18}
-.hbot{position:absolute;left:0;right:0;bottom:0;padding:0 22px 26px;text-align:center;z-index:2;background:linear-gradient(transparent,rgba(5,11,24,.85) 45%)}
+.hbot{position:absolute;left:0;right:0;bottom:0;padding:0 22px 58px;text-align:center;z-index:2;background:linear-gradient(transparent,rgba(5,11,24,.85) 45%)}
 .hbot p.what{margin:0 auto 16px;max-width:30em;font-size:16px;color:#C9D7E5;padding-top:40px}
-.trustline{margin:14px 0 0;font-size:12.5px;color:var(--dim);letter-spacing:.02em}
+.trustline{margin:16px 0 0;font-size:14px;color:#C9D7E5;letter-spacing:.01em;line-height:1.45}
 .trustline i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);margin-right:6px;vertical-align:0}
 .zoom{position:absolute;right:14px;top:46%;display:flex;flex-direction:column;gap:8px;z-index:3}
 .zoom button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(12,25,48,.55);color:var(--dim);font:500 18px Geist,sans-serif;cursor:pointer;opacity:.75}
@@ -58,7 +58,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
   </div>
   <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div>
   <div class="hbot">
-    <p class="what">Send one map pin. In 48 hours you know every danger of that land, and where you can build.</p>
+    <p class="what">Send one map pin. In 48 hours, know the risks on that land and where it's safer to build.</p>
     <a class="btn main" href="#free">Check my land free &rarr;</a>
     <p class="trustline" id="legend"><i></i>Each light: a place that burned since 2002 &middot; satellite records &middot; any place on Earth</p>
   </div>
