@@ -39,10 +39,10 @@ h2{font-size:clamp(28px,5vw,40px);line-height:1.12;font-weight:700;margin:0 0 14
 <style>
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse at 55% 55%,#0B2242 0%,#050B18 68%)}
 #globe{position:absolute;inset:0}
-.htop{position:absolute;left:0;right:0;top:0;padding:30px 22px 0;text-align:center;z-index:2;pointer-events:none}
+.htop{position:absolute;left:0;right:0;top:0;padding:30px 22px 40px;text-align:center;z-index:2;pointer-events:none;background:linear-gradient(rgba(5,11,24,.88) 55%,transparent)}
 .brand{font-weight:700;letter-spacing:.24em;color:var(--cyan);font-size:13px;margin:0 0 16px}
 h1{margin:0;font-weight:800;line-height:1.02;font-size:clamp(44px,8.5vw,88px);letter-spacing:-.02em;text-shadow:0 2px 30px #050B18}
-h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-top:8px;letter-spacing:-.01em}
+h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-top:8px;letter-spacing:-.01em;text-shadow:0 0 2px #050B18,0 0 6px #050B18,0 0 14px #050B18,0 0 24px #050B18}
 .hbot{position:absolute;left:0;right:0;bottom:0;padding:0 22px 26px;text-align:center;z-index:2;background:linear-gradient(transparent,rgba(5,11,24,.85) 45%)}
 .hbot p.what{margin:0 auto 16px;max-width:30em;font-size:16px;color:#C9D7E5;padding-top:40px}
 .trustline{margin:14px 0 0;font-size:12.5px;color:var(--dim);letter-spacing:.02em}
@@ -54,7 +54,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
   <div id="globe" aria-label="The Earth, with every place that burned since 2002 lit up"></div>
   <div class="htop">
     <p class="brand">DEEPLAND</p>
-    <h1>Buying land?<span>Check it first.</span></h1>
+    <h1>Buying land?</h1>
   </div>
   <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div>
   <div class="hbot">
@@ -350,7 +350,7 @@ const getJSON = async url => (await fetch(url)).json();
     const here = TZ[tz] || [20, -new Date().getTimezoneOffset() / 4];
     const goHome = () => {
       ctl.autoRotate = false;
-      world.pointOfView({lat: here[0], lng: here[1], altitude: PHONE ? 2.4 : 1.9}, 7000);
+      world.pointOfView({lat: here[0], lng: here[1], altitude: PHONE ? 3.0 : 1.9}, 7000);
       world.ringsData([{lat: here[0], lng: here[1]}]).ringColor(() => t => `rgba(120,240,255,${1 - t})`).ringMaxRadius(6).ringPropagationSpeed(2).ringRepeatPeriod(1400);
       document.getElementById('legend').innerHTML = '<i></i>You are about here &middot; each light: a place that burned since 2002';
       setTimeout(() => { ctl.autoRotateSpeed = 0.12; ctl.autoRotate = true; }, 7300);
