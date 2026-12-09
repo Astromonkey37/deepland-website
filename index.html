@@ -578,10 +578,10 @@ const getJSON = async url => (await fetch(url)).json();
 </script>
 <script>
 (function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
-var P={PHP:'6,300 PHP',USD:'99 USD'};var PAY='https://www.paypal.com/ncp/payment/WSUZAG5K3X2UW';
+var P={PHP:'6,300 PHP',USD:'99 USD'};var PAYL={PHP:'https://www.paypal.com/ncp/payment/WSUZAG5K3X2UW',USD:'https://www.paypal.com/ncp/payment/PQYKDN537EW68'};
 function set(c){var el=document.querySelectorAll('.js-price');for(var i=0;i<el.length;i++){el[i].textContent=P[c];}
 var b=document.querySelectorAll('.ccy');for(var j=0;j<b.length;j++){b[j].classList.toggle('on',b[j].getAttribute('data-c')===c);}
-var o=document.getElementById('orderlink');if(o){if(c==='PHP'){o.href=PAY;o.target='_blank';o.rel='noopener';}else if(o.dataset.orig){o.href=o.dataset.orig;o.target=o.dataset.tg;}}}
+var o=document.getElementById('orderlink');if(o){if(PAYL[c]){o.href=PAYL[c];o.target='_blank';o.rel='noopener';}else if(o.dataset.orig){o.href=o.dataset.orig;o.target=o.dataset.tg;}}}
 var b=document.querySelectorAll('.ccy');for(var k=0;k<b.length;k++){b[k].addEventListener('click',function(){set(this.getAttribute('data-c'));});}
 var o0=document.getElementById('orderlink');if(o0){o0.dataset.orig=o0.href;o0.dataset.tg=o0.target||'';}
 set(tz==='Asia/Manila'?'PHP':'USD');})();
