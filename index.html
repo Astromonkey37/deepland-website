@@ -343,18 +343,18 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
         <li>Whether a better building spot may exist on or near your land</li>
         <li>Sent to your WhatsApp or email within 48 hours</li></ul>
         <a class="tlink" href="#formbox">Get my free check &rarr;</a></div>
-      <div class="tier full"><h3>Complete Land Report <em class="js-price">199 USD</em></h3>
-        <p class="cur" role="group" aria-label="Currency">Currency: <button type="button" class="ccy ph-only" data-c="PHP">PHP</button> <button type="button" class="ccy" data-c="EUR">EUR</button> <button type="button" class="ccy" data-c="USD">USD</button></p>
+      <div class="tier full"><h3>Complete Land Report <em class="js-price">99 USD</em></h3>
+        <p class="cur" role="group" aria-label="Currency">Currency: <button type="button" class="ccy ph-only" data-c="PHP">PHP</button> <button type="button" class="ccy" data-c="USD">USD</button></p>
         <ul>
         <li>Detailed natural hazard assessment, with maps</li>
         <li>A map of the better building area, with the reasons</li>
         <li>Legal red flags and documents to request before you pay</li>
         <li>Government land value compared with the asking price</li></ul>
-        <p>One fixed price for land up to 1 hectare (10,000 m&sup2;): <b class="js-price">199 USD</b>. Larger properties: custom quote.</p>
+        <p>Founding price for the first 10 paid orders: <b class="js-price">99 USD</b>. Founding places left: <b id="spots">10</b> of 10. One fixed price for land up to 1 hectare (10,000 m&sup2;). Larger properties: custom quote.</p>
         <p>Your PDF report within 48 hours after payment and confirmation of your land location.</p>
-        <p>Full refund if we cannot identify your land from the information you give, or if we miss the 48-hour deadline.</p>
+        <p>If we cannot identify your land, or do not deliver within 48 hours after payment and location confirmation, we refund you in full.</p>
         <p class="small">Any taxes are shown before payment. Prices in your chosen currency; your bank may add exchange fees.</p>
-        <a class="tlink js-msg" data-wa="Complete land report: I want to order it" href="mailto:hello@deepland.app?subject=Complete%20land%20report%20request">Order my complete report &ndash; <span class="js-price">199 USD</span> &rarr;</a></div>
+        <a class="tlink js-msg" id="orderlink" data-wa="Complete land report: I want to order it at the founding price" href="mailto:hello@deepland.app?subject=Complete%20land%20report%20request%20-%20founding%20price">Order my complete report &ndash; <span class="js-price">99 USD</span> &rarr;</a></div>
       <p class="note">The free check does not commit you to buy anything.</p>
     </div>
   </div>
@@ -578,11 +578,13 @@ const getJSON = async url => (await fetch(url)).json();
 </script>
 <script>
 (function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
-var P={PHP:'5,900 PHP',EUR:'179 EUR',USD:'199 USD'};
+var P={PHP:'6,300 PHP',USD:'99 USD'};var PAY='https://www.paypal.com/ncp/payment/WSUZAG5K3X2UW';
 function set(c){var el=document.querySelectorAll('.js-price');for(var i=0;i<el.length;i++){el[i].textContent=P[c];}
-var b=document.querySelectorAll('.ccy');for(var j=0;j<b.length;j++){b[j].classList.toggle('on',b[j].getAttribute('data-c')===c);}}
+var b=document.querySelectorAll('.ccy');for(var j=0;j<b.length;j++){b[j].classList.toggle('on',b[j].getAttribute('data-c')===c);}
+var o=document.getElementById('orderlink');if(o){if(c==='PHP'){o.href=PAY;o.target='_blank';o.rel='noopener';}else if(o.dataset.orig){o.href=o.dataset.orig;o.target=o.dataset.tg;}}}
 var b=document.querySelectorAll('.ccy');for(var k=0;k<b.length;k++){b[k].addEventListener('click',function(){set(this.getAttribute('data-c'));});}
-set(tz==='Asia/Manila'?'PHP':(/^Europe\//.test(tz)?'EUR':'USD'));})();
+var o0=document.getElementById('orderlink');if(o0){o0.dataset.orig=o0.href;o0.dataset.tg=o0.target||'';}
+set(tz==='Asia/Manila'?'PHP':'USD');})();
 </script>
 </body>
 </html>
