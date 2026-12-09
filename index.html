@@ -41,7 +41,7 @@ h2{font-size:clamp(28px,5vw,40px);line-height:1.12;font-weight:700;margin:0 0 14
 #globe{position:absolute;inset:0}
 .htop{position:absolute;left:0;right:0;top:0;padding:30px 22px 40px;text-align:center;z-index:2;pointer-events:none;background:linear-gradient(rgba(8,19,33,.88) 55%,transparent)}
 .brand{font-weight:700;letter-spacing:.24em;color:var(--cyan);font-size:13px;margin:0 0 16px}
-h1{margin:0;font-weight:800;line-height:1.02;font-size:clamp(44px,8.5vw,88px);letter-spacing:-.02em;text-shadow:0 2px 30px #081321}
+h1{margin:0 auto;max-width:15em;font-weight:800;line-height:1.08;font-size:clamp(30px,5.4vw,58px);letter-spacing:-.02em;text-shadow:0 2px 30px #081321}
 h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-top:8px;letter-spacing:-.01em;text-shadow:0 0 2px #081321,0 0 6px #081321,0 0 14px #081321,0 0 24px #081321}
 .hbot{position:absolute;left:0;right:0;bottom:0;padding:0 22px 58px;text-align:center;z-index:2;background:linear-gradient(transparent,rgba(8,19,33,.85) 45%)}
 .hbot p.what{margin:0 auto 16px;max-width:30em;font-size:16px;color:#C9D7E5;padding-top:40px}
@@ -54,12 +54,12 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
   <div id="globe" aria-label="The Earth, with every place that burned since 2002 lit up"></div>
   <div class="htop">
     <p class="brand">DEEPLAND</p>
-    <h1>Buying land?</h1>
+    <h1>Before you buy land, find out if it&rsquo;s safe to build on.</h1>
   </div>
   <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button></div>
   <div class="hbot">
-    <p class="what">Send us one map pin. Get a free first check of the land's natural risks and a better place to build.<span class="when">Your first check in 48 hours.</span></p>
-    <a class="btn main" href="#free">Check my land free &rarr;</a>
+    <p class="what">Send one map pin. Get a free first check of flood, landslide, earthquake and coast risks, plus a better spot to build.<span class="when">Free &middot; 48 hours &middot; No site visit &middot; No obligation</span></p>
+    <a class="btn main" href="#free">Check my land for free &rarr;</a>
     <p class="trustline" id="legend"><i></i>Each light: a place that burned since 2002 &middot; satellite records &middot; any place on Earth</p>
   </div>
 </section>
@@ -73,6 +73,11 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .steps span{color:var(--dim);font-size:15px}
 @media(max-width:700px){.steps{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line);margin-left:4px}.steps li{padding:0 0 28px 24px}.steps li::before{top:6px;left:-5px}}
 </style>
+<section class="proof fade" id="proof">
+  <p class="lab">Tested before we sell it</p>
+  <p class="pbig">Blind test on 9 floods of 2026 the model had never seen. DeepLand marked 4 places in 10 as higher risk. Those places held <b>8 of every 10</b> places that really flooded.</p>
+  <p class="psm">Flood: blind-tested. Other dangers: official hazard maps and satellite records.</p>
+</section>
 <section class="band fade" id="how">
   <p class="lab">How it works</p>
   <h2>One pin. Three steps. No site visit.</h2>
@@ -105,7 +110,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .rbody{padding:24px 24px 22px;display:flex;flex-direction:column}
 .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;color:var(--dim);margin-bottom:10px}
 .state{display:none}.prev.bad .s-bad,.prev.good .s-good{display:block}
-.vh{margin:0;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.01em}.vh.red{color:var(--coral)}.vh.green{color:var(--green)}
+.vh{margin:0;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.01em}.vh.red{color:var(--amber)}.vh.green{color:var(--green)}
 .state p{margin:6px 0 16px;color:#C9D7E5;font-size:15px}
 .ind{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--line)}
 .ind li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
@@ -136,22 +141,22 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
     </div>
     <div class="rbody">
       <div class="rhead"><span>Demo lot &middot; Alitagtag, Batangas</span><span>2,025 sqm</span></div>
-      <div class="state s-bad"><h3 class="vh red">Not safe to build here</h3><p>Too steep and landslide prone. A better spot is 90 m east.</p></div>
-      <div class="state s-good"><h3 class="vh green">Build here instead</h3><p>90 m east: almost flat, same lake view. A 2-floor house fits.</p></div>
+      <div class="state s-bad"><h3 class="vh red">High-risk area</h3><p>Steep and landslide prone. A better building area is 90 m east.</p></div>
+      <div class="state s-good"><h3 class="vh green">Better building area</h3><p>90 m east (to confirm on site): almost flat, same lake view. A 2-floor house fits.</p></div>
       <ul class="ind">
         <li class="sev"><i></i><b>Slope</b><span>30&deg; average</span></li>
         <li class="sev"><i></i><b>Landslide</b><span>34% high hazard</span></li>
         <li class="haz"><i></i><b>Volcano</b><span>14.9 km from crater</span></li>
         <li class="haz"><i></i><b>Earthquake</b><span>highest zone</span></li>
         <li class="ok"><i></i><b>Flood</b><span>none in 25-year rain</span></li>
-        <li class="ok"><i></i><b>Sea surge</b><span>none, 117 m up</span></li>
+        <li class="ok"><i></i><b>Sea surge</b><span>not exposed, 117 m above sea</span></li>
       </ul>
       <button type="button" class="flip" id="flip">Show the better spot &rarr;</button>
-      <a class="btn main" href="#free">Check my land free &rarr;</a>
+      <a class="btn main" href="#free">Check my land for free &rarr;</a>
     </div>
   </figure>
   <p class="pins">The green pin marks an area that looks more suitable to build, based on the available hazard and terrain data. It is about 90 metres from the red pin. It is not a guarantee: every piece of land is different, and your results may be different.</p>
-  <p class="small">Sample report, November 2026. Desk screening from satellite and public data: not a title survey, a soil study or legal advice.</p>
+  <p class="small">Sample report, November 2026.</p>
 </section>
 
 <style>
@@ -193,9 +198,13 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
       </ul>
     </div>
   </div>
+  <div class="box who">
+    <h3>Who checks your land?</h3>
+    <p>Every report is reviewed by a person: <b>Filippo Maniero</b>, Italian geometra (land surveyor), founder of DeepLand.</p>
+  </div>
   <div class="box fix">
-    <h3>If a result looks wrong</h3>
-    <p>If something looks wrong, or you know the land better than the map does, write to <a class="sl" href="mailto:hello@deepland.app">hello@deepland.app</a>. We check it again and correct the report if we were wrong.</p>
+    <h3>You know the land? Tell us</h3>
+    <p>Have local knowledge or photos of the land? Send them to <a class="sl" href="mailto:hello@deepland.app">hello@deepland.app</a> and we will update your check.</p>
     <p>We will tell you plainly when a piece of land is not a good place to build, even if that means you do not buy it.</p>
   </div>
 </section>
@@ -249,6 +258,10 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .pins{font-size:14px;color:#C9D7E5;margin:14px 0 0;line-height:1.5}
 .ofw{margin:6px 0 0;font-size:16px;font-weight:600;color:var(--cyan)}
 .hbot .when{display:block;margin-top:6px;color:var(--cyan);font-weight:600}
+.proof{max-width:860px;margin:0 auto;padding:34px 22px 6px;text-align:center}.proof .lab{margin-bottom:10px}.pbig{margin:0 auto;max-width:34em;font-size:clamp(18px,2.4vw,22px);line-height:1.45;color:#F3F6FA}.pbig b{color:var(--cyan);font-weight:800;font-size:1.15em}.psm{margin:12px 0 0;font-size:14px;color:var(--dim)}
+.who{margin-top:16px}.who p{margin:0;color:#C9D7E5;font-size:15px}.who b{color:#F3F6FA}
+#helpchat{position:fixed;right:16px;bottom:20px;z-index:60;padding:12px 16px;border-radius:999px;background:var(--cyan);color:#081321;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+@media(max-width:700px){#helpchat{bottom:84px;right:12px;padding:10px 14px;font-size:13px;display:none}#helpchat.show{display:block}}
 .mp.lot{flex-direction:row-reverse;transform:translate(calc(-100% + 9px),-50%)}
 .mp.lot em{color:#EF7770;border-color:rgba(239,119,112,.6)}
 @media(max-width:600px){.mp{flex-direction:column;gap:6px;transform:translate(-50%,-9px)}.mp.lot{flex-direction:column-reverse;transform:translate(-50%,calc(-100% + 9px))}}
@@ -290,7 +303,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
         <div class="fld"><span>Send my free check by</span>
           <div class="seg" role="radiogroup" aria-label="Send my free check by"><label><input type="radio" name="via" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="via" value="Email"><span>Email</span></label></div></div>
         <label class="fld"><span>Name <em style="font-style:normal;color:var(--dim);font-weight:400">(optional)</em></span><input type="text" id="f-name" autocomplete="name"></label>
-        <details class="opt"><summary>4 quick questions <em>(optional)</em></summary>
+        <details class="opt" hidden><summary>4 quick questions <em>(optional)</em></summary>
           <p class="osub">These questions are optional and help us make your free check more relevant.</p>
           <label class="fld"><span>What best describes you?</span><select id="f-who"><option value="">Choose</option><option>I'm buying the land</option><option>I already own the land</option><option>I'm helping a family member</option><option>I'm a real estate agent or broker</option></select></label>
           <label class="fld"><span>Have you paid for the land?</span><select id="f-paid"><option value="">Choose</option><option>Not yet</option><option>Paid a reservation fee or deposit</option><option>Fully paid</option><option>Still negotiating</option></select></label>
@@ -300,7 +313,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
         <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" id="f-web" tabindex="-1" autocomplete="off"></label></div>
         <label class="tick"><input type="checkbox" id="f-ok"><span>I agree to receive my free land check through the channel I chose. See the <a href="#privacy">privacy notice</a>.</span></label>
         <label class="tick"><input type="checkbox" id="f-mkt"><span>I would also like land tips and offers from DeepLand. I can stop them at any time.</span></label>
-        <button type="submit" class="btn main">Send my land for a free check &rarr;</button>
+        <button type="submit" class="btn main">Get my free land-risk check &rarr;</button>
         <p class="note">Free. No payment needed. No obligation to buy a full report.<br>We will only use your contact details to reply to your request.<br>After you send your pin, we'll review your location and contact you through your chosen method within 48 hours.</p>
         <p class="err" id="f-err" role="alert"></p>
       </form>
@@ -311,21 +324,21 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
       <div class="tier"><h3>Free first check <em>FREE</em></h3><ul>
         <li>A first look at your land</li>
         <li>The main natural risks: flood, landslide, earthquake, coast</li>
-        <li>A first idea of a better building spot</li>
+        <li>Whether a better building spot may exist on or near your land</li>
         <li>Sent to your WhatsApp or email within 48 hours</li></ul>
         <a class="tlink" href="#formbox">Get my free check &rarr;</a></div>
       <div class="tier full"><h3>Complete Land Report <em class="js-price">199 USD</em></h3>
         <p class="cur" role="group" aria-label="Currency">Currency: <button type="button" class="ccy ph-only" data-c="PHP">PHP</button> <button type="button" class="ccy" data-c="EUR">EUR</button> <button type="button" class="ccy" data-c="USD">USD</button></p>
         <ul>
         <li>Detailed natural hazard assessment, with maps</li>
-        <li>Where you can build, and a better spot nearby</li>
+        <li>A map of the better building area, with the reasons</li>
         <li>Legal red flags and documents to request before you pay</li>
         <li>Government land value compared with the asking price</li></ul>
         <p>One fixed price for land up to 1 hectare (10,000 m&sup2;): <b class="js-price">199 USD</b>. Larger properties: custom quote.</p>
         <p>Your PDF report within 48 hours after payment and confirmation of your land location.</p>
         <p>Full refund if we cannot identify your land from the information you give, or if we miss the 48-hour deadline.</p>
         <p class="small">Any taxes are shown before payment. Prices in your chosen currency; your bank may add exchange fees.</p>
-        <a class="tlink js-msg" data-wa="Complete land report: I want to request it" href="mailto:hello@deepland.app?subject=Complete%20land%20report%20request">Request my complete land report &rarr;</a></div>
+        <a class="tlink js-msg" data-wa="Complete land report: I want to order it" href="mailto:hello@deepland.app?subject=Complete%20land%20report%20request">Order my complete report &ndash; <span class="js-price">199 USD</span> &rarr;</a></div>
       <p class="note">The free check does not commit you to buy anything.</p>
     </div>
   </div>
@@ -346,9 +359,10 @@ footer{border-top:1px solid var(--line);padding:26px 22px 34px;text-align:center
 <section class="band fade final">
   <h2>Land is too important to buy blind.</h2>
   <p class="sub" style="margin:0 auto 24px">Before you buy, check the natural risks on your land.</p>
-  <a class="btn main" href="#free">Check my land free &rarr;</a>
+  <a class="btn main" href="#free">Check my land for free &rarr;</a>
 </section>
-<div id="stick" aria-hidden="true"><span>Know your land's risks</span><a class="btn main" href="#free" tabindex="-1">Check free &rarr;</a></div>
+<a id="helpchat" class="js-msg" data-wa="Hello DeepLand, I have a question" href="mailto:hello@deepland.app?subject=Question%20about%20DeepLand">Questions? Chat with us</a>
+<div id="stick" aria-hidden="true"><span>Know your land's risks</span><a class="btn main" href="#free" tabindex="-1">Check for free &rarr;</a></div>
 <footer>DeepLand &middot; hello@deepland.app &middot; Instagram @deepland.app &middot; <a href="#privacy" style="color:inherit">Privacy notice</a><br>The globe shows fires seen from satellites, 2002 to 2025. A place with no light is not proof that it is safe.<br>Fire data: Global Fire Atlas, N. Andela and M. W. Jones, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>, simplified by DeepLand. Country outlines: Natural Earth. Satellite photos: Powered by Esri. Place search: &copy; OpenStreetMap contributors.</footer>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -361,6 +375,7 @@ let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; 
 const PH = tz === 'Asia/Manila';
 if (PH) document.documentElement.classList.add('ph');
 // Philippines: peso price and WhatsApp/Viber. Abroad: email and Instagram only, no Philippine number.
+{const hc=document.getElementById('helpchat');const fb=document.getElementById('formbox');const hs=()=>{const r=fb.getBoundingClientRect();const inForm=window.innerWidth<=700&&r.top<window.innerHeight&&r.bottom>0;hc.classList.toggle('show',window.scrollY>window.innerHeight*0.8&&!inForm);};addEventListener('scroll',hs,{passive:true});hs();}
 if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https://wa.me/639695572872?text=' + encodeURIComponent(a.dataset.wa || 'Hello DeepLand'); a.target = '_blank'; a.rel = 'noopener'; }
 
 // free check form: every request is saved in our private list (Google Form -> Sheet), then goes out by WhatsApp (Philippines) or by email (abroad).
@@ -529,7 +544,7 @@ const getJSON = async url => (await fetch(url)).json();
       var r = new SR(); r.lang = PH ? 'en-PH' : (navigator.language || 'en-US'); r.interimResults = false; r.maxAlternatives = 1;
       mic.classList.add('on'); say('Listening... say the town or the address.');
       r.onresult = function(e){ q.value = e.results[0][0].transcript; search(); };
-      r.onerror = function(){ say('I could not hear you. Please type it instead.'); };
+      r.onerror = function(e){ var b = e && (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture'); say(b ? 'Your microphone is blocked. Allow it in your browser, or type the town.' : 'I could not hear you. Please try again or type it.'); };
       r.onend = function(){ mic.classList.remove('on'); };
       try { r.start(); } catch (e) { mic.classList.remove('on'); }
     });
