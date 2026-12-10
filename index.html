@@ -268,6 +268,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
 .opt{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.opt summary{cursor:pointer;font-weight:600;font-size:14px;min-height:28px}.opt summary em{font-style:normal;color:var(--dim);font-weight:400}.opt .osub{font-size:13px;color:var(--dim);margin:6px 0 12px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .leaflet-container{font:12px Geist,sans-serif}.leaflet-control-attribution{font-size:10px!important}
+#f-lots{margin:12px 0 4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(8,19,33,.5)}#f-lots .lotsh{margin:0 0 6px;font-size:14px;color:#C9D7E5}#f-lots ol{margin:0 0 10px;padding-left:22px;font-size:14px}#f-lots li{margin:4px 0}#f-lots li button{margin-left:8px}.nexts{display:grid;gap:10px;max-width:360px;margin:18px auto 0}.nexts a,.nexts button{display:block;text-align:center;padding:12px 16px;border-radius:12px;border:1px solid #42C9D5;color:#42C9D5;background:none;font:600 15px Geist,sans-serif;text-decoration:none;cursor:pointer}.nexts .main{background:#42C9D5;color:#081321}
 .done{display:none;text-align:center;padding:24px 0}.done b{display:block;font-size:22px;margin-bottom:8px}.done code{color:var(--cyan);font:600 16px Geist,sans-serif}
 .form.sent form{display:none}.form.sent .done{display:block}
 .cmp{display:grid;gap:14px;align-content:start}
@@ -308,6 +309,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
   <p class="lab">Free land check</p>
   <h2>Get your free land check</h2>
   <p class="sub">Send us your land location. We'll check the available risk information and contact you with the results within 48 hours.</p>
+  <p class="sub nopay"><b>Choosing between lots? Add up to 5 on the map.</b> The first check is free for all of them.</p>
   <p class="sub nopay">Free, no payment, no obligation. If you later want the full report, the founding price is <span class="js-price">99 USD</span>.</p>
   <div class="form" id="formbox">
     <div>
@@ -323,6 +325,7 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
             <button type="button" id="f-here" class="lbtn">Use my current location</button><small style="margin-top:4px">Only if you are standing on the land now.</small>
             <button type="button" id="f-yes" class="btn main lyes" disabled>YES, THIS IS MY LAND</button>
             <p class="lok" id="f-okpt" hidden>&#10003; Land point saved: <b id="f-pt"></b> <button type="button" id="f-chg" class="lnk">Change</button></p>
+            <div id="f-lots" hidden><p class="lotsh">Your lots (<b id="f-n">0</b> of 5)</p><ol id="f-lotlist"></ol><button type="button" id="f-add" class="lbtn">+ Add another lot</button><small id="f-addh" style="margin-top:4px">Comparing lots? Add each one, up to 5.</small></div>
           </div>
           <button type="button" id="f-help" class="lnk lhelp">I need help finding my land &rarr;</button>
           <p class="quick"><span class="ph-only"><a class="qbtn" href="https://wa.me/639695572872?text=Hi%20DeepLand%2C%20free%20land%20check%20please.%20My%20land%20pin%20or%20address%3A%20" target="_blank" rel="noopener">Or send your land pin on WhatsApp &rarr;</a></span><span class="noph-only"><a class="qbtn" href="mailto:hello@deepland.app?subject=Free%20land%20check&body=Hi%20DeepLand%2C%20free%20land%20check%20please.%20My%20land%20pin%20or%20address%3A%20">Or email us your land pin &rarr;</a></span></p>
@@ -349,7 +352,8 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
         <p class="note">Free. No payment needed. No obligation to buy a full report.<br>We will only use your contact details to reply to your request.<br>After you send your pin, we'll review your location and contact you through your chosen method within 48 hours.</p>
         <p class="err" id="f-err" role="alert"></p>
       </form>
-      <div class="done" role="status"><b>Request received!</b>Your request is saved in DeepLand's private request list.<br>Your reference: <code id="f-ref"></code><br><span style="color:var(--dim);font-size:14px;display:block;margin-top:8px">We will prepare your free first land-risk check by hand and contact you within 48 hours on the channel you chose.<br>If WhatsApp or your email app opened, please also press Send there.<br>You don't need to send another request. Keep your reference number.</span></div>
+      <div class="done" role="status"><b>Request received!</b>Your request is saved in DeepLand's private request list.<br>Your reference: <code id="f-ref"></code><br><span style="color:var(--dim);font-size:14px;display:block;margin-top:8px">We will prepare your free first land-risk check by hand and contact you within 48 hours on the channel you chose.<br>If WhatsApp or your email app opened, please also press Send there.<br>You don't need to send another request. Keep your reference number.</span>
+        <div class="nexts"><a class="main" href="#sample">See what a full report shows &rarr;</a><a id="f-share" href="https://wa.me/?text=" target="_blank" rel="noopener">Send DeepLand to your family on WhatsApp</a><button type="button" id="f-more">Check another lot</button></div></div>
     </div>
     <div class="cmp">
       <h3 class="cmph">Start free. Get the full picture.</h3>
@@ -403,7 +407,7 @@ footer{border-top:1px solid var(--line);padding:26px 22px 34px;text-align:center
   <a class="btn main" href="#free">Check my land for free &rarr;</a>
 </section>
 <a id="helpchat" class="js-msg" data-wa="Hello DeepLand, I have a question" href="mailto:hello@deepland.app?subject=Question%20about%20DeepLand">Questions? Chat with us</a>
-<div id="stick" aria-hidden="true"><span>Know your land's risks</span><a class="btn main" href="#free" tabindex="-1">Check for free &rarr;</a></div>
+<div id="stick" aria-hidden="true"><span><span class="noph-only">Up to 5 lots, first check free</span><span class="ph-only">Hanggang 5 lote, libre ang first check</span></span><a class="btn main" href="#free" tabindex="-1"><span class="noph-only">Check for free &rarr;</span><span class="ph-only">I-check &rarr;</span></a></div>
 <footer>DeepLand &middot; hello@deepland.app &middot; Instagram @deepland.app &middot; <a href="#privacy" style="color:inherit">Privacy notice</a><br>The globe shows fires seen from satellites, 2002 to 2025. A place with no light is not proof that it is safe.<br>Fire data: Global Fire Atlas, N. Andela and M. W. Jones, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a>, simplified by DeepLand. Country outlines: Natural Earth. Satellite photos: Powered by Esri. Place search: &copy; OpenStreetMap contributors.</footer>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
@@ -425,7 +429,7 @@ if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https:
   f.addEventListener('submit', async e => {
     e.preventDefault();
     if (v('f-web')) { document.getElementById('formbox').classList.add('sent'); return; }
-    const pt = window.DL_PT || null, pin = v('f-pin'), contact = v('f-contact'), name = v('f-name'), via = f.querySelector('input[name=via]:checked').value;
+    const pts = (window.DL_PTS || []).slice(), pt = pts[0] || null, pin = v('f-pin'), contact = v('f-contact'), name = v('f-name'), via = f.querySelector('input[name=via]:checked').value;
     if (!pt && !pin) { err.textContent = 'Please show us your land: put the pin on the map and press YES, THIS IS MY LAND, or tap "I need help finding my land".'; return; }
     if (!contact) { err.textContent = 'Please give a mobile number or an email.'; return; }
     if (!document.getElementById('f-ok').checked) { err.textContent = 'Please tick the box to receive your free check.'; return; }
@@ -433,7 +437,8 @@ if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https:
     const d = new Date(), p2 = n => String(n).padStart(2, '0');
     const ref = 'DL-' + String(d.getFullYear()).slice(2) + p2(d.getMonth() + 1) + p2(d.getDate()) + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     const ans = [['Who', 'f-who'], ['Paid', 'f-paid'], ['When', 'f-when'], ['Use', 'f-use']].map(([k, id]) => v(id) ? '\n' + k + ': ' + v(id) : '').join('');
-    const where = (pt ? '\nLand point: ' + pt.lat.toFixed(6) + ', ' + pt.lng.toFixed(6) + '\nMap: https://www.google.com/maps?q=' + pt.lat.toFixed(6) + ',' + pt.lng.toFixed(6) : '') + (pin ? '\nLand (their words): ' + pin : '');
+    const g = p => p.lat.toFixed(6) + ', ' + p.lng.toFixed(6) + ' https://www.google.com/maps?q=' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6);
+    const where = (pts.length ? '\nLots: ' + pts.length + pts.map((p, i) => '\nLot ' + (i + 1) + ': ' + g(p)).join('') : '') + (pin ? '\nLand (their words): ' + pin : '');
     const msg = 'Free land check request ' + ref + where + '\nContact: ' + contact + '\nSend by: ' + via + (name ? '\nName: ' + name : '') + '\nTips and offers: ' + (document.getElementById('f-mkt').checked ? 'yes' : 'no') + ans;
     // save every request in our private list (Google Form -> Google Sheet) FIRST; only then thank and open WhatsApp / email
     const btn = f.querySelector('button[type=submit]');
@@ -441,7 +446,7 @@ if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https:
     btn.disabled = true; btn.dataset.t = btn.dataset.t || btn.innerHTML; btn.textContent = 'Saving your request...';
     const fd = new URLSearchParams();
     fd.append('entry.577224910', ref);
-    fd.append('entry.869807454', pt ? pt.lat.toFixed(6) + ', ' + pt.lng.toFixed(6) + ' https://www.google.com/maps?q=' + pt.lat.toFixed(6) + ',' + pt.lng.toFixed(6) : '');
+    fd.append('entry.869807454', pts.map((p, i) => (pts.length > 1 ? 'Lot ' + (i + 1) + ': ' : '') + g(p)).join(' | '));
     fd.append('entry.1166351196', pin);
     fd.append('entry.1081506490', contact + ' (' + via + ')');
     fd.append('entry.689243617', name);
@@ -464,6 +469,21 @@ if (PH) for (const a of document.querySelectorAll('.js-msg')) { a.href = 'https:
   });
 }
 
+
+// after sending: next steps (sample report, share with family, check another lot) - Filippo 10 Dec 18:39
+{
+  const tzz = (()=>{ try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
+  const st = tzz === 'Asia/Manila' ? 'Bibili ka ba ng lupa? May libreng first check ang DeepLand bago ka magbayad (baha, landslide, lindol, coastal). Hanggang 5 lote: https://deepland.app' : 'Buying land? DeepLand gives a free first check of the natural risks before you pay, for up to 5 lots: https://deepland.app';
+  const sh = document.getElementById('f-share'); if (sh) sh.href = 'https://wa.me/?text=' + encodeURIComponent(st);
+  const mo = document.getElementById('f-more');
+  if (mo) mo.addEventListener('click', () => {
+    const f = document.getElementById('lead'), b = f.querySelector('button[type=submit]');
+    b.disabled = false; if (b.dataset.t) b.innerHTML = b.dataset.t;
+    if (window.DL_LOTS_RESET) window.DL_LOTS_RESET();
+    document.getElementById('formbox').classList.remove('sent');
+    document.getElementById('locbox').scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+}
 
 // paid order: ask for the land and the contact BEFORE PayPal; save to our private list, then open PayPal (Duck.ai GPT-6 Luna check 12:15)
 {
@@ -603,9 +623,22 @@ const getJSON = async url => (await fetch(url)).json();
     if (!mk) return;
     if (map.getZoom() < 15) { say('Please zoom in closer to your land first, then press the button.'); return; }
     var ll = mk.getLatLng(); window.DL_PT = {lat: ll.lat, lng: ll.lng};
-    document.getElementById('f-pt').textContent = ll.lat.toFixed(5) + ', ' + ll.lng.toFixed(5);
-    document.getElementById('f-okpt').hidden = false; yes.hidden = true; say('');
+    var P = window.DL_PTS = window.DL_PTS || [];
+    if (P.length < 5) { P.push({lat: ll.lat, lng: ll.lng}); LM.push(L.circleMarker(ll, {radius: 7, color: '#EF7770', weight: 3, fillOpacity: .6}).addTo(map).bindTooltip('Lot ' + P.length, {permanent: true, direction: 'top'})); }
+    mk.remove(); mk = null; window.DL_PT = null;
+    yes.hidden = false; yes.disabled = true; document.getElementById('f-okpt').hidden = true;
+    lots(); say(P.length < 5 ? 'Lot ' + P.length + ' saved. Add another lot, or go on below.' : 'Lot 5 saved. That is the maximum.');
   });
+  var LM = [];
+  function lots(){
+    var P = window.DL_PTS || [], ol = document.getElementById('f-lotlist');
+    document.getElementById('f-lots').hidden = !P.length; document.getElementById('f-n').textContent = P.length;
+    ol.innerHTML = '';
+    P.forEach(function(p, i){ var li = document.createElement('li'); li.textContent = p.lat.toFixed(5) + ', ' + p.lng.toFixed(5); var b = document.createElement('button'); b.type = 'button'; b.className = 'lnk'; b.textContent = 'Remove'; b.onclick = function(){ P.splice(i, 1); LM[i].remove(); LM.splice(i, 1); LM.forEach(function(m, j){ m.setTooltipContent('Lot ' + (j + 1)); }); lots(); say(''); }; li.appendChild(b); ol.appendChild(li); });
+    var full = P.length >= 5; document.getElementById('f-add').hidden = full; document.getElementById('f-addh').hidden = full;
+  }
+  window.DL_LOTS_RESET = function(){ window.DL_PTS = []; LM.forEach(function(m){ m.remove(); }); LM = []; lots(); };
+  document.getElementById('f-add').addEventListener('click', function(){ say('Tap your next lot on the map, then press YES, THIS IS MY LAND.'); box.scrollIntoView({behavior: 'smooth', block: 'center'}); });
   document.getElementById('f-chg').addEventListener('click', function(){ unconfirm(); });
   function search(){
     init(); var t = q.value.trim(); if (!t) { say('Type a town, a village or an address.'); return; }
