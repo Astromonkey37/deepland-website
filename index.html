@@ -34,6 +34,19 @@ h2{font-size:clamp(28px,5vw,40px);line-height:1.12;font-weight:700;margin:0 0 14
 [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style id="v16-pay">
+.tier .paybtn{width:100%;margin-top:14px;white-space:normal}
+.paystep{display:grid;gap:10px;margin-top:12px;padding:12px;border:1px solid #E3E9EF;border-radius:12px;background:#F7FAFB}
+.psf{display:grid;gap:4px;font-size:13px;color:#44566A}
+.psf input{width:100%;font:16px Geist,sans-serif;color:var(--ink);background:#fff;border:1px solid #CBD5DF;border-radius:10px;padding:10px 12px;min-height:46px}
+.psf input:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent}
+.tier .ps-note,.tier .paynote{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--dim)}
+.paystep .ps-go{width:100%;white-space:normal}
+.tier .ps-err{margin:0;font-size:13px;color:#B3261E}
+.tier .ps-err:empty{display:none}
+.ps-done{font-size:13.5px;color:#0F1E2E}.ps-done p{margin:6px 0 0;font-size:13.5px;color:#0F1E2E}
+.tier .qlink{display:block;margin-top:10px;font-size:13.5px}
+</style>
 </head>
 <body>
 
@@ -436,7 +449,10 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
         <li>Legal advice or a guarantee of ownership or title validity</li>
         <li>A land survey, physical inspection or structural assessment</li>
         <li>A guarantee against future hazards or losses</li></ul>
-        <a class="tlink js-msg" data-wa="Hi DeepLand, I want to request the BEFORE YOU PAY package." href="mailto:hello@deepland.app?subject=Request%3A%20BEFORE%20YOU%20PAY">Request BEFORE YOU PAY on <span class="ph-only">WhatsApp</span><span class="noph-only">email</span> &rarr;</a></div>
+        <button type="button" class="btn main paybtn" data-pkg="byp" aria-expanded="false"><span class="ph-only">Continue to payment &mdash; &#8369;7,900</span><span class="noph-only">Continue to payment &mdash; $139</span></button>
+        <div class="paystep" hidden><label class="psf"><span>Google Maps pin or link of the land</span><input type="text" class="ps-pin" autocomplete="off" placeholder="14.599512, 120.984222 or a Google Maps link"></label><label class="psf"><span>Your email</span><input type="email" class="ps-mail" autocomplete="email" placeholder="you@email.com"></label><label class="psf"><span>WhatsApp number<span class="noph-only"> (optional)</span></span><input type="tel" class="ps-wa" autocomplete="tel" placeholder="+63 9xx xxx xxxx"></label><p class="ps-note">After payment we ask for the title number and the registered owner&#8217;s name. Work on the title copy starts once we have them.</p><button type="button" class="btn main ps-go"><span class="ph-only">Continue to PayPal &mdash; &#8369;7,900</span><span class="noph-only">Continue to PayPal &mdash; $139</span></button><p class="ps-err" aria-live="polite"></p><div class="ps-done" hidden><p><b>Order saved: <span class="ps-ref"></span></b></p><p>PayPal opened in a new tab. If it did not open, <a class="ps-open" href="#" target="_blank" rel="noopener">open PayPal here</a>.</p><p>After paying, keep your PayPal receipt. We confirm your payment, then contact you by <span class="ph-only">WhatsApp</span><span class="noph-only">email</span> with your order reference and ask for the title details.</p></div></div>
+        <p class="paynote">After paying, return to DeepLand and follow the confirmation instructions. Keep your PayPal transaction receipt for reference. We will confirm your payment before starting work.</p>
+        <a class="tlink js-msg qlink" data-wa="Hi DeepLand, I have a question about the BEFORE YOU PAY package." href="mailto:hello@deepland.app?subject=Question%3A%20BEFORE%20YOU%20PAY"><span class="ph-only">Questions? Chat with us on WhatsApp</span><span class="noph-only">Questions? Contact us by email</span></a></div>
       <div class="tier"><h3>PROPERTY RISK INTELLIGENCE</h3>
         <p class="pr"><span class="ph-only">&#8369;3,900</span><span class="noph-only">US$69</span> <span class="sub2"><span class="ph-only">about US$69</span><span class="noph-only">about &#8369;3,900</span> &middot; Worldwide</span></p>
         <p class="prom">Understand potential property risks from a map pin before spending money on a purchase.</p>
@@ -451,7 +467,10 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
         <li>Certified True Copy or title-document check</li>
         <li>Legal ownership or boundary verification</li>
         <li>Physical inspection or a guarantee of safety</li></ul>
-        <a class="tlink js-msg" data-wa="Hi DeepLand, I want to request the PROPERTY RISK INTELLIGENCE package." href="mailto:hello@deepland.app?subject=Request%3A%20PROPERTY%20RISK%20INTELLIGENCE">Request PROPERTY RISK INTELLIGENCE on <span class="ph-only">WhatsApp</span><span class="noph-only">email</span> &rarr;</a></div>
+        <button type="button" class="btn main paybtn" data-pkg="pri" aria-expanded="false"><span class="ph-only">Continue to payment &mdash; &#8369;3,900</span><span class="noph-only">Continue to payment &mdash; $69</span></button>
+        <div class="paystep" hidden><label class="psf"><span>Google Maps pin or link of the land</span><input type="text" class="ps-pin" autocomplete="off" placeholder="14.599512, 120.984222 or a Google Maps link"></label><label class="psf"><span>Your email</span><input type="email" class="ps-mail" autocomplete="email" placeholder="you@email.com"></label><label class="psf"><span>WhatsApp number<span class="noph-only"> (optional)</span></span><input type="tel" class="ps-wa" autocomplete="tel" placeholder="+63 9xx xxx xxxx"></label><button type="button" class="btn main ps-go"><span class="ph-only">Continue to PayPal &mdash; &#8369;3,900</span><span class="noph-only">Continue to PayPal &mdash; $69</span></button><p class="ps-err" aria-live="polite"></p><div class="ps-done" hidden><p><b>Order saved: <span class="ps-ref"></span></b></p><p>PayPal opened in a new tab. If it did not open, <a class="ps-open" href="#" target="_blank" rel="noopener">open PayPal here</a>.</p><p>After paying, keep your PayPal receipt. We confirm your payment, then contact you by <span class="ph-only">WhatsApp</span><span class="noph-only">email</span> with your order reference.</p></div></div>
+        <p class="paynote">After paying, return to DeepLand and follow the confirmation instructions. Keep your PayPal transaction receipt for reference. We will confirm your payment before starting work.</p>
+        <a class="tlink js-msg qlink" data-wa="Hi DeepLand, I have a question about the PROPERTY RISK INTELLIGENCE package." href="mailto:hello@deepland.app?subject=Question%3A%20PROPERTY%20RISK%20INTELLIGENCE"><span class="ph-only">Questions? Chat with us on WhatsApp</span><span class="noph-only">Questions? Contact us by email</span></a></div>
       <div class="tier"><h3>COMPARE BEFORE YOU COMMIT</h3>
         <p class="pr"><span class="ph-only">&#8369;11,900</span><span class="noph-only">US$209</span> <span class="sub2"><span class="ph-only">about US$209</span><span class="noph-only">about &#8369;11,900</span> &middot; Two Philippine lots</span></p>
         <p class="prom">Compare two Philippine lots side by side before deciding where to put your money.</p>
@@ -466,10 +485,13 @@ h1 span{display:block;color:var(--cyan);font-size:.6em;font-weight:700;margin-to
         <li>Legal opinions or certification of ownership</li>
         <li>Land surveys or physical inspections</li>
         <li>A guarantee that either lot is safe or legally valid</li></ul>
-        <a class="tlink js-msg" data-wa="Hi DeepLand, I want to request the COMPARE BEFORE YOU COMMIT package." href="mailto:hello@deepland.app?subject=Request%3A%20COMPARE%20BEFORE%20YOU%20COMMIT">Request COMPARE BEFORE YOU COMMIT on <span class="ph-only">WhatsApp</span><span class="noph-only">email</span> &rarr;</a></div>
+        <button type="button" class="btn main paybtn" data-pkg="cbyc" aria-expanded="false"><span class="ph-only">Continue to payment &mdash; &#8369;11,900</span><span class="noph-only">Continue to payment &mdash; $209</span></button>
+        <div class="paystep" hidden><label class="psf"><span>Lot 1: Google Maps pin or link</span><input type="text" class="ps-pin" autocomplete="off" placeholder="14.599512, 120.984222 or a Google Maps link"></label><label class="psf"><span>Lot 2: Google Maps pin or link</span><input type="text" class="ps-pin" autocomplete="off" placeholder="14.599512, 120.984222 or a Google Maps link"></label><label class="psf"><span>Your email</span><input type="email" class="ps-mail" autocomplete="email" placeholder="you@email.com"></label><label class="psf"><span>WhatsApp number<span class="noph-only"> (optional)</span></span><input type="tel" class="ps-wa" autocomplete="tel" placeholder="+63 9xx xxx xxxx"></label><p class="ps-note">After payment we ask for the title number and the registered owner&#8217;s name for each lot. Work on the title copy starts once we have them.</p><button type="button" class="btn main ps-go"><span class="ph-only">Continue to PayPal &mdash; &#8369;11,900</span><span class="noph-only">Continue to PayPal &mdash; $209</span></button><p class="ps-err" aria-live="polite"></p><div class="ps-done" hidden><p><b>Order saved: <span class="ps-ref"></span></b></p><p>PayPal opened in a new tab. If it did not open, <a class="ps-open" href="#" target="_blank" rel="noopener">open PayPal here</a>.</p><p>After paying, keep your PayPal receipt. We confirm your payment, then contact you by <span class="ph-only">WhatsApp</span><span class="noph-only">email</span> with your order reference and ask for the title details.</p></div></div>
+        <p class="paynote">After paying, return to DeepLand and follow the confirmation instructions. Keep your PayPal transaction receipt for reference. We will confirm your payment before starting work.</p>
+        <a class="tlink js-msg qlink" data-wa="Hi DeepLand, I have a question about the COMPARE BEFORE YOU COMMIT package." href="mailto:hello@deepland.app?subject=Question%3A%20COMPARE%20BEFORE%20YOU%20COMMIT"><span class="ph-only">Questions? Chat with us on WhatsApp</span><span class="noph-only">Questions? Contact us by email</span></a></div>
       <div class="terms">
-        <p><b>How ordering works.</b> Tell us which package you want. We confirm your package, property details, price and expected delivery time in writing, then send you a secure PayPal payment link. Work starts only after payment is confirmed. CTC requirements apply only to packages that include a title-document check.</p>
-        <p><b>Payment links.</b> Our new PayPal checkout links are being prepared. Requesting a package does not commit you to payment. We confirm your details and send your payment link when it is ready.</p>
+        <p><b>How ordering works.</b> Choose your package, provide the required property details and continue to secure PayPal checkout. Your order is submitted once PayPal confirms your payment. We will review your submitted information and contact you if anything else is needed. Work begins only after payment is confirmed. For packages with a title check, we ask for the title number and the registered owner&#8217;s name after payment.</p>
+        <p><b>Payment links.</b> Payments are processed securely through PayPal. The amount shown at checkout corresponds to your selected package and currency. Your property information is collected separately through our order form, not on the PayPal payment page.</p>
         <p><b>Title copy (CTC) timing.</b> The LRA eSerbisyo portal publishes estimated delivery times of 3&ndash;5 working days after payment for Metro Manila addresses and 5&ndash;7 working days for addresses elsewhere in the Philippines. Manually issued titles may require an additional 5&ndash;7 working days for validation of the physical government copy. Actual delivery times may vary. The CTC is delivered to our Philippine address; we receive, scan and send it to you. Government CTC fees (about &#8369;650&ndash;750 per title) are included in the price.</p>
         <p><b>What we need for a CTC.</b> The title number, the registered owner's name and the property location.</p>
         <p><b>Refund and cancellation.</b> Cancel before work begins for a full refund. If we cannot obtain the CTC, we refund the CTC part. Once work starts, refunds cover undelivered services, less documented non-refundable third-party costs such as government fees already paid.</p>
@@ -928,5 +950,51 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
+<script id="v16-pay-js">
+(function(){
+var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+var CUR=(tz==='Asia/Manila')?'PHP':'USD';
+var B='https://www.paypal.com/ncp/payment/';
+var PAY={byp:{PHP:'N63QMFEAM4TJE',USD:'YHEKFLA7RASZU',n:'BEFORE YOU PAY',p:{PHP:'7,900 PHP',USD:'139 USD'}},
+ pri:{PHP:'GD93FMD8U7MGQ',USD:'NVFJZ4SQUUZ7Q',n:'PROPERTY RISK INTELLIGENCE',p:{PHP:'3,900 PHP',USD:'69 USD'}},
+ cbyc:{PHP:'CMZJCG59LH6DC',USD:'D8LLL9BQLHYML',n:'COMPARE BEFORE YOU COMMIT',p:{PHP:'11,900 PHP',USD:'209 USD'}}};
+var U='https://docs.google.com/forms/d/e/1FAIpQLSdf7xMUQtQ8399Gls0vZTf703oV631mSjpwPhqADi_6eExSqQ/formResponse';
+var okPin=function(x){return /-?\d{1,2}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/.test(x)||/(maps\.|goo\.gl|maps\.app|google\.[a-z.]+\/maps|https?:\/\/)/i.test(x);};
+var bs=document.querySelectorAll('.paybtn');
+for(var i=0;i<bs.length;i++)(function(b){
+ var k=b.getAttribute('data-pkg'),P=PAY[k],st=b.nextElementSibling,url=B+P[CUR];
+ b.addEventListener('click',function(){st.hidden=!st.hidden;b.setAttribute('aria-expanded',String(!st.hidden));if(!st.hidden){var f=st.querySelector('input');if(f)f.focus();}});
+ var go=st.querySelector('.ps-go'),er=st.querySelector('.ps-err');
+ go.addEventListener('click',function(){
+  if(go.disabled)return;er.textContent='';
+  var pins=[].map.call(st.querySelectorAll('.ps-pin'),function(x){return x.value.trim();});
+  var mail=st.querySelector('.ps-mail').value.trim(),wa=st.querySelector('.ps-wa').value.trim();
+  for(var j=0;j<pins.length;j++)if(!okPin(pins[j])){er.textContent='Please paste a Google Maps link or the coordinates of '+(pins.length>1?'lot '+(j+1):'your land')+' (in Google Maps, press and hold on the land, then copy the numbers).';st.querySelectorAll('.ps-pin')[j].focus();return;}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){er.textContent='Please write your email.';st.querySelector('.ps-mail').focus();return;}
+  if(CUR==='PHP'&&wa.replace(/\D/g,'').length<10){er.textContent='Please write your WhatsApp number.';st.querySelector('.ps-wa').focus();return;}
+  go.disabled=true;
+  var w=window.open('about:blank','_blank');
+  var d=new Date(),p2=function(n){return String(n).padStart(2,'0');};
+  var ref='DL-'+String(d.getFullYear()).slice(2)+p2(d.getMonth()+1)+p2(d.getDate())+'-P'+Math.random().toString(36).slice(2,6).toUpperCase();
+  var g=function(x){return /^-?\d/.test(x)?x+' https://www.google.com/maps?q='+encodeURIComponent(x.replace(/\s/g,'')):x;};
+  var fd=new URLSearchParams();
+  fd.append('entry.577224910',ref);
+  fd.append('entry.869807454',pins.map(function(x,j){return (pins.length>1?'Lot '+(j+1)+': ':'')+g(x);}).join(' | '));
+  fd.append('entry.1166351196',pins.join(' | '));
+  fd.append('entry.1081506490',mail+(wa?' / WhatsApp '+wa:'')+' (paid order)');
+  fd.append('entry.689243617','');
+  fd.append('entry.2017938626','PAID ORDER STARTED - NOT PAID until matched in PayPal. Package: '+P.n+'. Price: '+P.p[CUR]+'. PayPal link: '+P[CUR]+'. Time zone: '+tz);
+  var done=function(ok){
+   go.disabled=false;
+   if(!ok){if(w)w.close();er.textContent="We couldn't save your order details. Please check your internet and press the button again, or write to hello@deepland.app.";return;}
+   var dn=st.querySelector('.ps-done');st.querySelector('.ps-ref').textContent=ref;st.querySelector('.ps-open').href=url;dn.hidden=false;
+   if(w){w.location.href=url;}
+  };
+  var c=('AbortController' in window)?new AbortController():null,tm=setTimeout(function(){if(c)c.abort();},10000);
+  fetch(U,{method:'POST',mode:'no-cors',body:fd,keepalive:true,signal:c?c.signal:undefined}).then(function(){clearTimeout(tm);done(true);},function(){clearTimeout(tm);done(false);});
+ });
+})(bs[i]);
+})();
+</script>
 </body>
 </html>
