@@ -954,6 +954,7 @@ s0.parentNode.insertBefore(s1,s0);
 (function(){
 var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
 var CUR=(tz==='Asia/Manila')?'PHP':'USD';
+if(CUR!=='PHP'){[].forEach.call(document.querySelectorAll('.ps-wa'),function(i){i.placeholder='Country code and number';});}
 var B='https://www.paypal.com/ncp/payment/';
 var PAY={byp:{PHP:'N63QMFEAM4TJE',USD:'YHEKFLA7RASZU',n:'BEFORE YOU PAY',p:{PHP:'7,900 PHP',USD:'139 USD'}},
  pri:{PHP:'GD93FMD8U7MGQ',USD:'NVFJZ4SQUUZ7Q',n:'PROPERTY RISK INTELLIGENCE',p:{PHP:'3,900 PHP',USD:'69 USD'}},
