@@ -35,6 +35,7 @@ h2{font-size:clamp(28px,5vw,40px);line-height:1.12;font-weight:700;margin:0 0 14
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <style id="v16-pay">
+html.paying body>div:has(iframe[title="Chat widget"]){visibility:hidden!important}
 .tier .paybtn{width:100%;margin-top:14px;white-space:normal}
 .paystep{display:grid;gap:10px;margin-top:12px;padding:12px;border:1px solid #E3E9EF;border-radius:12px;background:#F7FAFB}
 .psf{display:grid;gap:4px;font-size:13px;color:#44566A}
@@ -962,7 +963,7 @@ var PAY={byp:{PHP:'N63QMFEAM4TJE',USD:'YHEKFLA7RASZU',n:'BEFORE YOU PAY',p:{PHP:
 var U='https://docs.google.com/forms/d/e/1FAIpQLSdf7xMUQtQ8399Gls0vZTf703oV631mSjpwPhqADi_6eExSqQ/formResponse';
 var okPin=function(x){return /-?\d{1,2}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}/.test(x)||/(maps\.|goo\.gl|maps\.app|google\.[a-z.]+\/maps|https?:\/\/)/i.test(x);};
 var bs=document.querySelectorAll('.paybtn');
-var chat=function(){var o=[].some.call(document.querySelectorAll('.paystep'),function(s){return !s.hidden;});var T=window.Tawk_API;try{if(T&&T.hideWidget){o?T.hideWidget():T.showWidget();}}catch(e){}document.documentElement.classList.toggle('paying',o);};
+var chat=function(){var o=[].some.call(document.querySelectorAll('.paystep'),function(s){return !s.hidden;});var T=window.Tawk_API;try{if(T&&T.hideWidget){o?T.hideWidget():T.showWidget();}}catch(e){}[].forEach.call(document.querySelectorAll('iframe[title="Chat widget"]'),function(f){var c=f;while(c.parentElement&&c.parentElement!==document.body)c=c.parentElement;c.style.setProperty('visibility',o?'hidden':'visible','important');});document.documentElement.classList.toggle('paying',o);};
 for(var i=0;i<bs.length;i++)(function(b){
  var k=b.getAttribute('data-pkg'),P=PAY[k],st=b.nextElementSibling,url=B+P[CUR];
  b.addEventListener('click',function(){st.hidden=!st.hidden;b.setAttribute('aria-expanded',String(!st.hidden));chat();if(!st.hidden){var f=st.querySelector('input');if(f)f.focus();}});
